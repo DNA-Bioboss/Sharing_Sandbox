@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+
+<head>
+
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="generator" content="pandoc" />
+
+
+
+<meta name="progressive" content="false" />
+<meta name="allow-skip" content="false" />
+<meta name="learnr-version-prerender" content="0.11.5" />
+
+<title>Genomic Epidemiology Tutorial</title>
+
+<!-- header-includes START -->
+<!-- HEAD_CONTENT -->
+<!-- header-includes END -->
+<!-- HEAD_CONTENT -->
+
+<!-- highlightjs -->
+<style type="text/css">code{white-space: pre;}</style>
+<style type="text/css">
+  pre:not([class]) {
+    background-color: white;
+  }
+</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+<!-- taken from https://github.com/rstudio/rmarkdown/blob/de8a9c38618903627ca509f5401d50a0876079f7/inst/rmd/h/default.html#L293-L343 -->
+<!-- tabsets -->
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before {
+  content: "";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "&#xe258;";
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+<!-- end tabsets -->
+
+
+</head>
+
+<body>
+<a class='sr-only sr-only-focusable visually-hidden-focusable' href='#learnr-tutorial-content'>Skip to Tutorial Content</a>
+
+
+
+<div class="pageContent band">
+<main class="bandContent page">
+
+<article class="topics" id="learnr-tutorial-content">
+
+<style>
+p.caption {
+  font-size: 0.8em;
+}
+</style>
+<div id="section-introduction-to-this-resource" class="section level2">
+<h2>Introduction to this Resource</h2>
+<p>This guide introduces the field of genomic epidemiology and is
+intended for public health practitioners at any jurisdictional level in
+Kansas and beyond.</p>
+<ul>
+<li><p>The “Genomic Epidemiology 101” section introduces you to the
+biological basis of genomic epidemiology and the benefits of
+incorporating genomic analysis into existing disease investigation
+procedures.</p></li>
+<li><p>The “Data Sources” and “Sampling” sections guide you to the
+workflow of analyzing genomic sequence data.</p></li>
+<li><p>The “Making Phylogenetic Trees” section presents a variety of
+methods for creating phylogenetic trees.</p></li>
+<li><p>Annotating Trees with Epidemiological Data” then discusses the
+value of supplementing your phylogenetic trees with other data from your
+investigation and how to display epidemiological relationships on your
+tree.</p></li>
+<li><p>The “Interpreting Phylogenetic Trees” section provides an
+overview of how to interpret the phylogenetic and epidemiological
+relationships displayed in phylogenetic trees.</p></li>
+<li><p>The “Additional Resources” section highlights key sources of
+information related to genomic epidemiology and the methods presented
+here.</p></li>
+<li><p>Test your new knowledge by taking the “Genomic Epidemiology
+Exam.”</p></li>
+</ul>
+<p><span style="font-weight:bold">Acknowledgment</span> This interactive
+tutorial was inspired by “An Applied Genomic Epidemiological Handbook”
+written by Allison Black and Gytis Dudas. Some of the ideas and concepts
+from this handbook are included in this tutorial. If you want to take a
+deeper dive into the information that you learned here, check out their
+handbook: <a href="https://alliblk.github.io/genepi-book/"
+title="Visit GitHub Page">An Applied Genomic Epidemiological
+Handbook</a>.</p>
+</div>
+<div id="section-genomic-epidemiology-101" class="section level2">
+<h2>Genomic Epidemiology 101</h2>
+<p>Genomic epidemiology is the use of pathogen genomic sequencing and
+epidemiological data to better understand outbreaks and disease
+transmission dynamics. This section will explore how pathogens acquire
+mutations and how you can use sequence data to aid epidemiologic
+investigations and guide public health practice.</p>
+</div>
+<div id="section-acquiring-mutations" class="section level2">
+<h2>Acquiring Mutations</h2>
+<p>Pathogens acquire new genetic material through recombination,
+transcriptional errors, conjugation, and damage. These genetic changes
+can be deleterious, neutral, or beneficial. Deleterious changes are
+those that reduce pathogen survival and replication, neutral changes are
+neither harmful nor beneficial, and beneficial changes facilitate
+pathogen survival and replication. Throughout the course of an
+infection, populations of a pathogen accrue neutral and beneficial
+changes while deleterious changes are out-competed. A sample of this
+in-host genetic diversity is transferred from one host to the next
+during a transmission event. If the changes continue to benefit the
+pathogens in the new host, the changes are conserved and transmitted to
+the next host. In this way, genetic changes in the pathogen link hosts
+of the same transmission chain.</p>
+<div id="section-single-nucleotide-polymorphisms-snps"
+class="section level3">
+<h3>Single Nucleotide Polymorphisms (SNPs)</h3>
+<p>A change in a single nucleotide location is referred to as a single
+nucleotide polymorphism (SNP). The SNPs are identified when the sampled
+genetic sequence is aligned with other genomes from the same species. A
+matrix of SNP differences between samples can be created to summarize
+the number of SNPs that are different between each sample and is termed
+a SNP Matrix.</p>
+<div class="panel-heading tutorial-quiz-title"><span data-i18n="text.quiz">Quiz</span></div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Acquiring_Mutations_Quiz-1" class="tutorial-question panel-body">
+<div id="Acquiring_Mutations_Quiz-1-answer_container" class="shiny-html-output"></div>
+<div id="Acquiring_Mutations_Quiz-1-message_container" class="shiny-html-output"></div>
+<div id="Acquiring_Mutations_Quiz-1-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Acquiring_Mutations_Quiz-2" class="tutorial-question panel-body">
+<div id="Acquiring_Mutations_Quiz-2-answer_container" class="shiny-html-output"></div>
+<div id="Acquiring_Mutations_Quiz-2-message_container" class="shiny-html-output"></div>
+<div id="Acquiring_Mutations_Quiz-2-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Acquiring_Mutations_Quiz-3" class="tutorial-question panel-body">
+<div id="Acquiring_Mutations_Quiz-3-answer_container" class="shiny-html-output"></div>
+<div id="Acquiring_Mutations_Quiz-3-message_container" class="shiny-html-output"></div>
+<div id="Acquiring_Mutations_Quiz-3-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+</div>
+</div>
+<div id="section-mutation-notation" class="section level2">
+<h2>Mutation Notation</h2>
+<p>Genetic mutations are notated according to one of the following
+standardized nomenclatures:</p>
+<ul>
+<li><span style="color:blue">Protein</span>: <span
+style="color:green">original amino acid</span>, <span
+style="color:purple">the numeric location of the amino acid</span>,
+<span style="color:red">new amino acid</span></li>
+<li><span style="color:blue">Gene</span>: <span
+style="color:green">original nucleotide</span>, <span
+style="color:purple">the numeric location of the nucleotide</span>,
+<span style="color:red">new nucleotide</span>.</li>
+</ul>
+<p>For example, a mutation shared by XBB.1.5 variants of SARS-CoV-2 is
+notated as <span style="color:blue">S:</span><span
+style="color:green">S</span><span style="color:purple">486</span><span
+style="color:red">P</span>. This mutation occurs in the spike (S)
+protein in which a serine encoded (in part) by nucleotide 486 was
+changed to a proline. Similarly, a hypothetical mutation in the stx1
+gene of E. coli at nucleotide 34 in which adenosine was erroneously
+substituted in place of guanine would be notated as <span
+style="color:blue">stx:</span><span style="color:green">G</span><span
+style="color:purple">34</span><span style="color:red">A</span>.</p>
+<div class="panel-heading tutorial-quiz-title"><span data-i18n="text.quiz">Quiz</span></div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Mutation_Notation_Quiz-1" class="tutorial-question panel-body">
+<div id="Mutation_Notation_Quiz-1-answer_container" class="shiny-html-output"></div>
+<div id="Mutation_Notation_Quiz-1-message_container" class="shiny-html-output"></div>
+<div id="Mutation_Notation_Quiz-1-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Mutation_Notation_Quiz-2" class="tutorial-question panel-body">
+<div id="Mutation_Notation_Quiz-2-answer_container" class="shiny-html-output"></div>
+<div id="Mutation_Notation_Quiz-2-message_container" class="shiny-html-output"></div>
+<div id="Mutation_Notation_Quiz-2-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+</div>
+<div id="section-using-sequencing-data-in-a-disease-investigation"
+class="section level2">
+<h2>Using Sequencing Data in a Disease Investigation</h2>
+<p>The use of genomic sequencing data can help you to understand, at a
+fine resolution, how cases are linked. This resolution is helpful for
+both disease surveillance and outbreak investigation. For example,
+imagine that there are several new cases of COVID-19 in your community
+and the epidemiologic curve suggests a point-source outbreak with some
+sustained transmission. Upon the addition of genomic sequencing data,
+you conclude that what appeared to be a single introduction event was
+multiple introductions with little sustained transmission.</p>
+<p>As another example, consider three separate outbreaks at local
+restaurants. You would like to know if the three outbreaks are related.
+After analyzing the sequence data obtained from the cases, you find that
+the sequences obtained from restaurants 1 and 3 are very similar to each
+other and the sequences from restaurant 2 are distinct. You then
+conclude that the outbreaks in restaurants 1 and 3 are likely connected
+while the outbreak in restaurant 2 is unrelated. Genomic sequencing data
+can thus be powerful tools for understanding outbreaks and disease
+transmission, especially when paired with traditional epidemiological
+data.</p>
+<!-- ![Figure 1. Cases with distinct sequences are unikely to be linked to each other.](images/Figure_1.png){width=45%} -->
+<!-- ![Figure 2. Cases with similar sequences are likely linked. In the absence of other epidemiological data, however, it is difficult to infer a transmission chain.](images/Figure_2.png){width=50%} -->
+<p>There are limitations to what genomic data can tell you. Genomic data
+cannot be used to definitively rule-in links between cases. This is due
+largely because transmission events do not always occur simultaneously
+with genetic changes and because all cases are rarely sequenced. You
+can, however, use genomic data to rule-out case linkages.</p>
+<p>To illustrate this, imagine two sick roommates, one of whom became
+ill 3 days before the other. You might assume that the first roommate
+transmitted their infection to the other. With genomic sequencing data,
+you find that the sequences are distinct from one another and more
+similar to other cases in the community. You then conclude each roommate
+acquired their infection elsewhere and one did not infect the other
+(figure 1). Similarly, the two sequences being similar or identical is
+not enough evidence to conclude sequential transmission (figure 2). This
+is because sequential transmission events are rarely distinguishable
+from events in which two people acquire an infection at similar times
+from the same source. These limitations may be overcome with more
+sophisticated analyses in the future. Despite the current limitation to
+definitively rule-in linkages, genomic epidemiology provides critical
+information to disease investigators and public health officials.</p>
+<div class="float">
+<img src="images/Figure_1.png" style="width:45.0%"
+alt="Figure 1. Cases with distinct sequences are unikely to be linked to each other." />
+<div class="figcaption">Figure 1. Cases with distinct sequences are
+unikely to be linked to each other.</div>
+</div>
+<div class="float">
+<img src="images/Figure_2.png" style="width:50.0%"
+alt="Figure 2. Cases with similar sequences are likely linked. In the absence of other epidemiological data, however, it is difficult to infer a transmission chain." />
+<div class="figcaption">Figure 2. Cases with similar sequences are
+likely linked. In the absence of other epidemiological data, however, it
+is difficult to infer a transmission chain.</div>
+</div>
+<div class="panel-heading tutorial-quiz-title"><span data-i18n="text.quiz">Quiz</span></div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Using_Sequencing_Data_in_a_Disease_Investigation-1" class="tutorial-question panel-body">
+<div id="Using_Sequencing_Data_in_a_Disease_Investigation-1-answer_container" class="shiny-html-output"></div>
+<div id="Using_Sequencing_Data_in_a_Disease_Investigation-1-message_container" class="shiny-html-output"></div>
+<div id="Using_Sequencing_Data_in_a_Disease_Investigation-1-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Using_Sequencing_Data_in_a_Disease_Investigation-2" class="tutorial-question panel-body">
+<div id="Using_Sequencing_Data_in_a_Disease_Investigation-2-answer_container" class="shiny-html-output"></div>
+<div id="Using_Sequencing_Data_in_a_Disease_Investigation-2-message_container" class="shiny-html-output"></div>
+<div id="Using_Sequencing_Data_in_a_Disease_Investigation-2-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Using_Sequencing_Data_in_a_Disease_Investigation-3" class="tutorial-question panel-body">
+<div id="Using_Sequencing_Data_in_a_Disease_Investigation-3-answer_container" class="shiny-html-output"></div>
+<div id="Using_Sequencing_Data_in_a_Disease_Investigation-3-message_container" class="shiny-html-output"></div>
+<div id="Using_Sequencing_Data_in_a_Disease_Investigation-3-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+</div>
+<div id="section-the-role-of-genomic-epidemiology-in-public-health"
+class="section level2">
+<h2>The Role of Genomic Epidemiology in Public Health</h2>
+<p>Genomic epidemiology is also useful for guiding public health
+decisions. You can use the resolution provided by genomic sequencing
+data to focus public health efforts and policy toward preventing the
+primary routes of introduction or transmission. For example, genomic
+epidemiology can be used to determine if increased case incidence is due
+to community transmission (similar sequences) or due to multiple
+introductions (distinct sequences). Knowing which form is predominant
+can inform intervention strategies. Furthermore, genomic epidemiology
+can be paired with existing surveillance methods such as wastewater
+surveillance. This pairing can allow you to better understand the
+pathogens circulating in your community and what interventions are most
+important. Genomic epidemiology thus aids public health decision-making
+by providing highly resolved data on pathogen attributes and
+transmission dynamics.</p>
+<div class="panel-heading tutorial-quiz-title"><span data-i18n="text.quiz">Quiz</span></div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="The_Role_of_Genomic_Epidemiology_in_Public_Health-1" class="tutorial-question panel-body">
+<div id="The_Role_of_Genomic_Epidemiology_in_Public_Health-1-answer_container" class="shiny-html-output"></div>
+<div id="The_Role_of_Genomic_Epidemiology_in_Public_Health-1-message_container" class="shiny-html-output"></div>
+<div id="The_Role_of_Genomic_Epidemiology_in_Public_Health-1-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="The_Role_of_Genomic_Epidemiology_in_Public_Health-2" class="tutorial-question panel-body">
+<div id="The_Role_of_Genomic_Epidemiology_in_Public_Health-2-answer_container" class="shiny-html-output"></div>
+<div id="The_Role_of_Genomic_Epidemiology_in_Public_Health-2-message_container" class="shiny-html-output"></div>
+<div id="The_Role_of_Genomic_Epidemiology_in_Public_Health-2-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+</div>
+<div id="section-data-sources" class="section level2">
+<h2>Data Sources</h2>
+<p>The Kansas Health and Environmental Laboratories (KHEL) routinely
+sequence SARS-CoV-2 and enteric pathogens. These sequences are then
+uploaded to the National Center for Biotechnology Information (<a
+href="https://www.ncbi.nlm.nih.gov/"
+title="Visit National Center for Biotechnology Information">NCBI</a>)
+sequence database.</p>
+<div id="section-national-center-for-biotechnology-information"
+class="section level3">
+<h3>National Center for Biotechnology Information</h3>
+<p><img src="images/logo_1.png" style="width:40.0%" /></p>
+<p>NCBI also houses over 6 million publicly available sequences and is a
+great resource for contextual sequence data for a wide variety of
+pathogens.</p>
+</div>
+<div id="section-gisaid" class="section level3">
+<h3>GISAID</h3>
+<p><img src="images/logo_2.png" /></p>
+<p>Another source of sequence data is the <a href="https://gisaid.org/"
+title="Visit GISAID">GISAID</a> database. This database houses over 15
+million SARS-CoV-2, influenza, and Mpox sequences.</p>
+</div>
+</div>
+<div id="section-sampling" class="section level2">
+<h2>Sampling</h2>
+<p>As with any epidemiological endeavor, good genomic epidemiology
+begins with an appropriate sampling of both cases and controls.
+Establishing a sampling scheme before data collection is time-consuming
+and may limit what questions can be answered. However, having an
+established scheme is generally more cost-effective and allows for
+testing specific hypotheses. This section explores opportunistic,
+random, location- and time-informed, and points of entry sampling and
+discusses the strengths and weaknesses of each.</p>
+<div id="section-opportunistic-convenience-sampling"
+class="section level3">
+<h3>Opportunistic (Convenience) Sampling</h3>
+<p>Opportunistic sampling is the most common sampling scheme used in
+public health. In opportunistic sampling, samples are not chosen for
+sequencing systematically. This method exposes your analysis to bias and
+may reduce external validity. However, opportunistic sampling is quick
+and easy to implement and may be used to assess pathogens and
+transmission chains roughly. You can mitigate potential bias in
+opportunistic sampling by incorporating detailed meta-data such as
+epidemiological or demographic data.</p>
+<p><img src="images/convenience_sampling_wt.png"
+style="width:50.0%" /></p>
+</div>
+<div id="section-random-sampling" class="section level3">
+<h3>Random Sampling</h3>
+<p>In random sampling, a proportion of samples are selected for
+sequencing independent of any associated data and every sample has an
+equal chance of selection. Random sampling encompasses methods such as
+stratified random sampling (SRS) or multistage sampling. In these
+versions, samples are divided into attribute-based strata (e.g., sex)
+before random selection. This ensures that all strata are well
+represented by the sample population, reducing the potential for bias.
+<img src="images/random_sampling.png" style="width:70.0%" /></p>
+</div>
+<div id="section-location-and-time-informed-sampling"
+class="section level3">
+<h3>Location and Time-informed Sampling</h3>
+<p>In location- and time-informed sampling, a proportion of samples from
+diverse locations and times are chosen for sequencing. This method can
+detect regional and temporal variations in the observed sequences,
+catching greater genetic diversity. However, location- and time-informed
+sampling requires a robust system of sample collection and a high degree
+of centralization.</p>
+<p><img src="images/Location_Time_Sampling.png"
+style="width:50.0%" /></p>
+</div>
+<div id="section-points-of-entry-sampling" class="section level3">
+<h3>Points of Entry Sampling</h3>
+<p>In points of entry sampling, samples acquired from incoming travelers
+are sequenced. Sampling from points of entry allows for understanding a
+greater diversity of sequences from a wider geographic area. This may be
+especially useful for highly interconnected areas. However, this
+sampling scheme will be ineffective at understanding local pathogens and
+transmission dynamics. <img src="images/Points_of_Entry.png"
+style="width:50.0%" /></p>
+</div>
+<div id="section-contextual-data" class="section level3">
+<h3>Contextual Data</h3>
+<p>In addition to analyzing genomic data that are relevant to the
+desired population or outbreak, it is also important to analyze genomic
+data from unrelated samples, called contextual data. Contextual genomic
+data are analogous to controls in a traditional epidemiological study.
+As with controls, contextual data are necessary to understand the
+relationships between cases. Contextual data also provide the “backbone”
+of the phylogenetic tree, without which, phylogenetic trees provide
+little information.</p>
+<div class="panel-heading tutorial-quiz-title"><span data-i18n="text.quiz">Quiz</span></div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Sampling-1" class="tutorial-question panel-body">
+<div id="Sampling-1-answer_container" class="shiny-html-output"></div>
+<div id="Sampling-1-message_container" class="shiny-html-output"></div>
+<div id="Sampling-1-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Sampling-2" class="tutorial-question panel-body">
+<div id="Sampling-2-answer_container" class="shiny-html-output"></div>
+<div id="Sampling-2-message_container" class="shiny-html-output"></div>
+<div id="Sampling-2-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+</div>
+</div>
+<div id="section-making-phylogenetic-trees-methods-and-tools"
+class="section level2">
+<h2>Making Phylogenetic Trees: Methods and Tools</h2>
+<p>Phylogenetic trees offer a means to easily visualize your genomic
+sequencing data and infer links between samples. This section will
+briefly overview how phylogenetic trees are created and discusses some
+common software and web-based tools you can use to create phylogenetic
+trees.</p>
+<div id="section-multiple-sequence-alignment-msa"
+class="section level3">
+<h3>Multiple Sequence Alignment (MSA)</h3>
+<p>Assuming sequencing reads have already been assembled into a
+consensus genome, aligning sequences is the first step in creating a
+phylogenetic tree. The process of alignment is called multiple sequence
+alignment (MSA) and is typically done in the background of software used
+to create phylogenetic trees. In an MSA, each row corresponds to a
+consensus sequence of a particular sample. These sequences are aligned
+such that nucleotide 1 of sample A is directly above nucleotide 1 of
+sample B (Figure 3A). The columns of an MSA thus correspond to a
+specific nucleotide position. After the sample sequences have been
+aligned, the software will infer phylogenetic relationships based on the
+number of shared mutations (Figure 3B).</p>
+<div class="float">
+<img src="images/Figure_3.png" style="width:70.0%"
+alt="Figure 3. An example multiple sequence alignment (MSA) of sequences A-G. Each sequence has some shared mutations (colored bars) and some unique mutations (grey bars). B: The phylogenetic tree based on the MSA. Each tip corresponds to a sequence. Branch lengths are weighted to the number of nucleotide changes from the inferred common ancestor." />
+<div class="figcaption">Figure 3. An example multiple sequence alignment
+(MSA) of sequences A-G. Each sequence has some shared mutations (colored
+bars) and some unique mutations (grey bars). B: The phylogenetic tree
+based on the MSA. Each tip corresponds to a sequence. Branch lengths are
+weighted to the number of nucleotide changes from the inferred common
+ancestor.</div>
+</div>
+</div>
+<div id="section-multilocus-sequence-typing-mlst"
+class="section level3">
+<h3>Multilocus Sequence Typing (MLST)</h3>
+<p>Multilocus sequence typing (MLST) is a method used to categorize and
+compare different strains of organisms from the same species. The MLST
+methods use housekeeping genes that are essential to the organism’s
+survival and are relatively stable over time. To create an MLST, the
+housekeeping genes from many organisms of the same species are compared
+and each unique combination of housekeeping genes are numbered to form a
+Sequence Type (ST). Each ST represents a specific strain of the species.
+If two organisms share an ST, it may indicate a common ancestry and if
+two organisms do not share an ST, it is unlikely that they are
+related.</p>
+</div>
+<div id="section-snp-distance-matrices" class="section level3">
+<h3>SNP Distance Matrices</h3>
+<p>In a matrix of SNP differences, relationships can be quickly inferred
+using thresholds of SNP distances that are based on the rate of
+evolution of the species. If the number of SNP differences between two
+samples falls within the specie’s SNP threshold, then the two samples
+may be associated with one another. For this reason, SNP matrices can be
+useful to detect clusters during an outbreak investigation. It is
+important to note that SNP distance matrices do not reflect the
+direction of transmission or confirm relatedness, they only reflect the
+number of differences between genomes. Because of these limitations, the
+interpretation of SNP matrices is more accurate when used to identify
+organisms that fall outside the SNP threshold and are not related.
+Additionally, SNP matrices cannot distinguish the types of differences
+that exist between samples. For example, if there are 10 introductions
+of the same species into a facility and organisms from two of those
+introductions independently acquire different mutations at the same
+nucleotide location, then a SNP matrix would not highlight the different
+mutations, only that mutations exist. SNP distance matrices also
+consider that all SNPs are equal and independent from each other. In
+some instances, a mutation in one area could influence mutations in
+nearby positions or a mutation in one area is more significant than
+mutations in another area, impacting the accuracy of the interpretation
+of a SNP matrix. Overall, it is important to combine the interpretation
+of a SNP matrix with other bioinformatic analyses and data obtained from
+epidemiological investigations to accurately interpret the relationships
+between samples.</p>
+</div>
+<div id="section-distance-matrix-vs-maximum-likelihood-ml-methods"
+class="section level3">
+<h3>Distance Matrix vs Maximum Likelihood (ML) Methods</h3>
+<p>There are two common methods in which phylogenetic trees are
+constructed, distance matrix and maximum likelihood (ML). Distance
+matrix methods measure the genetic differences between samples and
+display a phylogenetic tree representing the similarities between
+samples. While distance matrix methods are faster than ML, they do not
+approximate evolutionary relationships. In contrast, ML methods provide
+better estimations of evolutionary relationships. ML-based algorithms
+assess the probability of an inferred common ancestor for each sample.
+The sum of all these probabilities is then used to assess the quality of
+a particular tree and all possible trees are then compared to each
+other. The algorithm selects the tree(s) with the highest probability.
+While slower than distance matrix methods, ML algorithms are more
+robust, better estimate evolutionary relationships, and are more widely
+used and developed.</p>
+<div class="panel-heading tutorial-quiz-title"><span data-i18n="text.quiz">Quiz</span></div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="MSA_Methods-1" class="tutorial-question panel-body">
+<div id="MSA_Methods-1-answer_container" class="shiny-html-output"></div>
+<div id="MSA_Methods-1-message_container" class="shiny-html-output"></div>
+<div id="MSA_Methods-1-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="MSA_Methods-2" class="tutorial-question panel-body">
+<div id="MSA_Methods-2-answer_container" class="shiny-html-output"></div>
+<div id="MSA_Methods-2-message_container" class="shiny-html-output"></div>
+<div id="MSA_Methods-2-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="MSA_Methods-3" class="tutorial-question panel-body">
+<div id="MSA_Methods-3-answer_container" class="shiny-html-output"></div>
+<div id="MSA_Methods-3-message_container" class="shiny-html-output"></div>
+<div id="MSA_Methods-3-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+</div>
+<div id="section-web-based-tools" class="section level3">
+<h3>Web-Based Tools</h3>
+<div id="section-usher" class="section level4">
+<h4>UShER</h4>
+<p>Ultrafast Sample placement on Existing tRees (UShER) is a program
+that places sequences on an existing phylogenetic tree made from all
+available sequences. The main benefit of UShER is the speed at which
+phylogenetic placements are made. UShER is optimized for SARS-CoV-2
+phylogenetic placements but can also be used for respiratory syncytial
+virus (RSV) and human Mpox sequences. The University of California Santa
+Cruz hosts the online UShER upload portal on their <a
+href="https://genome.ucsc.edu/cgi-bin/hgPhyloPlace"
+title="Visit UShER">website</a>.</p>
+<p>To use this resource, choose which pathogen you are working with from
+the drop-down menu, upload your sequence data in FASTA format to the
+webpage, and select a phylogenetic tree. You will then be directed to
+the output page. From there, you can view your phylogenetic tree in the
+browser, on Nextstrain, or download the tree as a Newick file.</p>
+<p>UShER does not store data after it has produced the phylogenetic
+placements. However, if your data contains protected information, you
+can use an alternate program called ShUShER.</p>
+<p>More resources for UShER are in the “Additional Resources” section at
+the end of this guide.</p>
+</div>
+<div id="section-microbetrace" class="section level4">
+<h4>MicrobeTrace</h4>
+<p>MicrobeTrace is a web-based tool developed by the CDC that visualizes
+epidemiological and genomic relationships between cases. MicrobeTrace
+creates network diagrams with lines representing genetic,
+person-to-person, and person-to-place links (Figure 4). To use this
+tool, upload your genomic data as either sequences in FASTA format,
+distance matrices in CSV format, or a phylogenetic tree as a Newick file
+to the <a href="https://microbetrace.cdc.gov/MicrobeTrace/"
+title="Visit MicrobeTrace">webpage</a>. You can also upload spreadsheets
+containing epidemiological or other meta-data. MicrobeTrace offers a
+unique way to visualize both epidemiologic and genomic data.</p>
+<div class="float">
+<img src="images/Figure_4.png" style="width:60.0%"
+alt="Figure 4. Example of a MicrobeTrace visualization." />
+<div class="figcaption">Figure 4. Example of a MicrobeTrace
+visualization.</div>
+</div>
+<p>More resources for MicrobeTrace are in the “Additional Resources”
+section at the end of this guide.</p>
+</div>
+<div id="section-nextstrain" class="section level4">
+<h4>Nextstrain</h4>
+<p>Nextstrain is an online repository of genomic sequencing data, a
+toolkit for creating your phylogenetic trees, and a data-sharing
+platform. The online repository is accessible via nexstrain.org and
+contains phylogenetic trees and other related data for several pathogens
+including SARS-CoV-2, influenza, and measles. These phylogenetic trees
+are composed of publicly available sequence data from NCBI, GISAID, and
+similar sources. Nextstrain’s main data analysis tools are Augur and
+Auspice. Nextstrain’s Augur tool consists of several modules that filter
+and align sequencing data inputs and then construct, refine, and export
+phylogenetic trees. The Auspice tool then creates interactive
+visualizations of the phylogenetic tree created by Augur. To install
+these tools, follow the installation instructions provided here: <a
+href="https://docs.nextstrain.org/en/latest/install.html"
+title="Installation Instructions">https://docs.nextstrain.org/en/latest/install.html</a>.</p>
+<p>Finally, Nextstrain provides a platform to share your genomic data
+and phylogenetic trees locally or with the wider scientific community.
+These Nextstrain Groups are housed on the main Nextstrain website and
+can be private or public.</p>
+<p>Public NextStrain Groups can be found here: <a
+href="https://nextstrain.org/groups/"
+title="Visit NextStrain">https://nextstrain.org/groups/</a>. To create
+your own Group, email the NextStrain administration at <a
+href="mailto:hello@nextstrain.org"
+class="email">hello@nextstrain.org</a>.</p>
+<p>More resources for NextStrain are in the “Additional Resources”
+section at the end of this guide.</p>
+</div>
+<div id="section-beast" class="section level4">
+<h4>BEAST</h4>
+<p>Bayesian Evolutionary Analysis Sampling Trees (BEAST) is a software
+for creating time-rooted trees using Bayesian methods. BEAST allows for
+modeling how populations change over time, called phylodynamics. You can
+also use BEAST to model how interventions may affect pathogen
+phylodynamics. Analysis using BEAST can be quite time-consuming and is
+not the best option for quickly informing disease investigators or
+public health officials. The <a
+href="https://beast.community/index.html#downloading-beast"
+title="Visit BEAST">BEAST website</a> provides instructions for
+installing the software as well as several tutorials.</p>
+<p>More resources for BEAST are in the “Additional Resources” section at
+the end of this guide.</p>
+</div>
+<div id="section-r-and-ggtree" class="section level4">
+<h4>R and ggtree</h4>
+<p>ggtree is an R package that displays phylogenetic trees from a
+variety of sources including Newick and BEAST files using the ggplot2
+system. ggtree is highly customizable and supports the annotation of
+phylogenetic trees with other epidemiological data. To install ggtree,
+start R and enter the following:</p>
+<pre class="r"><code>if (!require(&quot;BiocManager&quot;, quietly = TRUE))
+    install.packages(&quot;BiocManager&quot;)
+BiocManager::install(&quot;ggtree&quot;)</code></pre>
+<div class="panel-heading tutorial-quiz-title"><span data-i18n="text.quiz">Quiz</span></div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="web-based_tools-1" class="tutorial-question panel-body">
+<div id="web-based_tools-1-answer_container" class="shiny-html-output"></div>
+<div id="web-based_tools-1-message_container" class="shiny-html-output"></div>
+<div id="web-based_tools-1-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="section-annotating-trees-with-epidemiological-data"
+class="section level2">
+<h2>Annotating Trees with Epidemiological Data</h2>
+<p>While phylogenetic trees are helpful to understand genetic
+relationships, they are incapable of summarizing all relevant
+information. To maximize their utility to the public health
+practitioner, phylogenetic trees should be annotated with other
+epidemiological data.</p>
+<p>Simple annotations such as highlighting and labeling specific tips or
+clades are useful in directing a user’s attention to areas of note. This
+is particularly useful for large, complex trees. Tips or clades can also
+be labeled with epidemiological relationships (figure 5).</p>
+<div class="float">
+<img src="images/Figure_5.png" style="width:70.0%"
+alt="Figure 5. Phylogenetic tree with a simple annotation showing how you can display relationships between phylogenetic and epidemiological data." />
+<div class="figcaption">Figure 5. Phylogenetic tree with a simple
+annotation showing how you can display relationships between
+phylogenetic and epidemiological data.</div>
+</div>
+<p>Numerous types of data may be useful to display along with your
+phylogenetic tree such as maps, symptoms, related exposures, notable
+dates, and the laboratory that performed sequencing. Maps and heat plots
+can be added to the side of a phylogenetic tree to display additional
+data from an epidemiological investigation. For example, a map can be
+added that displays the county of residence for each case or a heat map
+that shows what restaurants are common to each case. The most helpful
+data depends on the pathogen, the outbreak, and the objective of the
+visual.</p>
+<div class="float">
+<img src="images/Figure_6.png" style="width:75.0%"
+alt="Figure 6. Example of an annotated tree. Tree tips are colored according to sample type and labeled with epidemiological information. The heat maps to the right display symptom and exposure data for each sample." />
+<div class="figcaption">Figure 6. Example of an annotated tree. Tree
+tips are colored according to sample type and labeled with
+epidemiological information. The heat maps to the right display symptom
+and exposure data for each sample.</div>
+</div>
+<div class="panel-heading tutorial-quiz-title"><span data-i18n="text.quiz">Quiz</span></div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Annotating-1" class="tutorial-question panel-body">
+<div id="Annotating-1-answer_container" class="shiny-html-output"></div>
+<div id="Annotating-1-message_container" class="shiny-html-output"></div>
+<div id="Annotating-1-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Annotating-2" class="tutorial-question panel-body">
+<div id="Annotating-2-answer_container" class="shiny-html-output"></div>
+<div id="Annotating-2-message_container" class="shiny-html-output"></div>
+<div id="Annotating-2-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+</div>
+<div id="section-interpreting-phylogenetic-trees"
+class="section level2">
+<h2>Interpreting Phylogenetic Trees</h2>
+<p>Phylogenetic trees are composed of four parts, the root, internal
+nodes, branches, and tips (figure 7). Tips (also called leaves)
+represent the observed consensus sequences. Tips are connected by
+internal nodes that represent hypothetical common ancestors. Branches
+connect tips to the nearest node. The root of the phylogenetic tree
+represents the inferred common ancestor for all displayed samples. The
+x-axis and branches of a phylogenetic tree can be weighted to either the
+number of nucleotide diversions from the root (root-to-tip distance) or
+time. The y-axis has no meaning and exists only to provide space between
+the tips of a tree for readability.</p>
+<p>Phylogenetic trees organize sequences into groups called clades
+(figure 7). Sequences within a clade all share a common ancestor. A
+single sequence may belong to many clades such as sequence A in Figure
+6. Sequence A shares its most recent common ancestor with sequence B,
+but there is a more distant ancestor that is shared by sequences A, B,
+and C. Furthermore, the section shown in Figure 6 may be a part of a
+larger tree in which sequences A, B, C, and D belong to the same clade.
+Sequences that belong to the same clade share genetic similarities and
+are more likely to be epidemiologically linked to each other than to
+sequences in other clades.</p>
+<div class="float">
+<img src="images/Figure_7.png" style="width:70.0%"
+alt="Figure 7. Anatomy of a rooted phylogenetic tree. Tips represent observed samples, internal nodes represent hypothetical common ancestors, branches connect nodes to tips, and the root represents the common ancestor for all sequences present. Clades are sequences that share a common mutation. As shown, clades are hierarchical with multiple levels of grouping." />
+<div class="figcaption">Figure 7. Anatomy of a rooted phylogenetic tree.
+Tips represent observed samples, internal nodes represent hypothetical
+common ancestors, branches connect nodes to tips, and the root
+represents the common ancestor for all sequences present. Clades are
+sequences that share a common mutation. As shown, clades are
+hierarchical with multiple levels of grouping.</div>
+</div>
+<p>Not all phylogenetic trees are rooted. Unrooted trees display the
+same phylogenetic relationships but do not infer the direction of
+evolution and are less useful for genomic epidemiology. Phylogenetic
+trees can also be displayed as spirals or circles. The information
+displayed in these phylogenetic trees is the same as in horizontal
+trees. In circular trees, however, the radius becomes the representation
+of genetic divergence or time rather than an x-axis. Spiral phylogenetic
+trees are best used for displaying a large number of sequences.</p>
+<div class="panel-heading tutorial-quiz-title"><span data-i18n="text.quiz">Quiz</span></div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Interpreting-1" class="tutorial-question panel-body">
+<div id="Interpreting-1-answer_container" class="shiny-html-output"></div>
+<div id="Interpreting-1-message_container" class="shiny-html-output"></div>
+<div id="Interpreting-1-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Interpreting-2" class="tutorial-question panel-body">
+<div id="Interpreting-2-answer_container" class="shiny-html-output"></div>
+<div id="Interpreting-2-message_container" class="shiny-html-output"></div>
+<div id="Interpreting-2-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Interpreting-3" class="tutorial-question panel-body">
+<div id="Interpreting-3-answer_container" class="shiny-html-output"></div>
+<div id="Interpreting-3-message_container" class="shiny-html-output"></div>
+<div id="Interpreting-3-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="Interpreting-4" class="tutorial-question panel-body">
+<div id="Interpreting-4-answer_container" class="shiny-html-output"></div>
+<div id="Interpreting-4-message_container" class="shiny-html-output"></div>
+<div id="Interpreting-4-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<p><img src="Genomic_Epidemiology_Field_Guide_Tutorial_files/figure-html/identifying_parts-1.png" alt="" width="624" /></p>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="identifying_parts" class="tutorial-question panel-body">
+<div id="identifying_parts-answer_container" class="shiny-html-output"></div>
+<div id="identifying_parts-message_container" class="shiny-html-output"></div>
+<div id="identifying_parts-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<p><img src="Genomic_Epidemiology_Field_Guide_Tutorial_files/figure-html/clades-1.png" alt="" width="624" /></p>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="clades" class="tutorial-question panel-body">
+<div id="clades-answer_container" class="shiny-html-output"></div>
+<div id="clades-message_container" class="shiny-html-output"></div>
+<div id="clades-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+</div>
+<div id="section-genomic-epidemiology-exam" class="section level2">
+<h2>Genomic Epidemiology Exam</h2>
+<p>If you have any suggestions about the training or exam. Please email
+Mayra Trujillo at <a href="mailto:mayra.trujillo@ks.gov"
+class="email">mayra.trujillo@ks.gov</a>.</p>
+<p>You have completed the genomic epidemiology training. Feel free to
+review any previous topics. When you are ready please click below to
+take the genomic epidemiology exam.</p>
+<p><a href="https://epitutoring.shinyapps.io/Tutorial_Exam/"
+title="Click here for exam">Genomic Epidemiology Exam</a></p>
+</div>
+<div id="section-additional-resources" class="section level2">
+<h2>Additional Resources</h2>
+<p>An applied genomic epidemiology handbook by Allison Black and Gytis
+Dudas — This handbook provides a more in-depth overview of the
+biological and molecular basis for genomic epidemiology and its
+applications for public health. The handbook is open-source and
+accessible via GitHub here: <a
+href="https://alliblk.github.io/genepi-book/index.html"
+title="View An Applied Genomic Epidemiology Handbook">https://alliblk.github.io/genepi-book/index.html</a>.</p>
+<p>BEAST — BEAST is software used to create time-rooted trees and run
+phylodynamic analyses. The BEAST website contains installation
+instructions and tutorials here: <a
+href="https://beast.community/index.html#downloading-beast"
+title="Visit BEAST">https://beast.community/index.html#downloading-beast</a>.</p>
+<ul>
+<li>For further reading consult the following journal article: Suchard,
+M. A., Lemey, P., Baele, G., Ayres, D. L., Drummond, A. J., &amp;
+Rambaut, A. (2018). Bayesian phylogenetic and phylodynamic data
+integration using BEAST 1.10. Virus Evolution, 4(1), vey016. <a
+href="https://doi.org/10.1093/ve/vey016"
+title="Review Journal Article">https://doi.org/10.1093/ve/vey016</a></li>
+</ul>
+<p>CDC COVID-19 Genomic Epidemiology Toolkit — Consisting of three
+parts, Introduction, Case Studies, and Implementation, this toolkit
+guides the user through the basics of using genomic epidemiology methods
+for COVID-19 investigations. You can access this toolkit via the CDC’s
+website here: <a
+href="https://www.cdc.gov/amd/training/covid-19-gen-epi-toolkit.html"
+title="Visit CDC Genomic Epidemiology Toolkit">https://www.cdc.gov/amd/training/covid-19-gen-epi-toolkit.html</a>.</p>
+<p>ggtree Tutorial — This tutorial guides the user through the
+importation, creation, and annotation of phylogenetic trees using the
+ggtree package in R. You can access the tutorial on GitHub here: <a
+href="https://4va.github.io/biodatasci/r-ggtree.html"
+title="Review ggtree Tutorial">https://4va.github.io/biodatasci/r-ggtree.html</a>.</p>
+<ul>
+<li>For further reading, consult the following journal article: Yu, G.,
+Smith, D. K., Zhu, H., Guan, Y., &amp; Lam, T. T.-Y. (2017). ggtree: An
+r package for visualization and annotation of phylogenetic trees with
+their covariates and other associated data. Methods in Ecology and
+Evolution, 8(1), 28–36. <a
+href="https://doi.org/10.1111/2041-210X.12628"
+title="Review Journal Article">https://doi.org/10.1111/2041-210X.12628</a></li>
+</ul>
+<p>GISAID sequence database — This publicly available database houses
+over 15 million SARS-CoV-2, influenza, and Mpox sequences. The database
+can be accessed through the GISAID website here: <a
+href="www.gisaid.org" title="Visit GISAID">www.gisaid.org</a>.</p>
+<p>MicrobeTrace — MicrobeTrace is a web-based tool that visualizes both
+epidemiological and genomic data. You can access the tool here: <a
+href="https://microbetrace.cdc.gov/MicrobeTrace/"
+title="Visit MicrobeTrace">https://microbetrace.cdc.gov/MicrobeTrace/</a>.</p>
+<p>More information and further resources, including a full user manual,
+are available on GitHub here: <a
+href="https://github.com/CDCgov/MicrobeTrace"
+title="Review user information">https://github.com/CDCgov/MicrobeTrace</a>.
+MicrobeTrace is also discussed in detail in the CDC Genomic Epidemiology
+Toolkit described above.</p>
+<ul>
+<li>For further reading, consult the following journal article:
+Campbell, E. M., Boyles, A., Shankar, A., Kim, J., Knyazev, S., Cintron,
+R., &amp; Switzer, W. M. (2021). MicrobeTrace: Retooling molecular
+epidemiology for rapid public health response. PLOS Computational
+Biology, 17(9), e1009300. <a
+href="https://doi.org/10.1371/journal.pcbi.1009300"
+title="Review Journal Article">https://doi.org/10.1371/journal.pcbi.1009300</a></li>
+</ul>
+<p>NCBI sequence database — This publicly available database houses over
+6 million sequences from more than 1000 species, including a variety of
+pathogens. KHEL uploads SARS-CoV-2 and enteric pathogen sequences here
+as well. The database can be accessed through the NCBI website here: <a
+href="https://www.ncbi.nlm.nih.gov/"
+title="Visit NCBI">https://www.ncbi.nlm.nih.gov/</a>.</p>
+<p>Nextstrain Documentation — These documents from Nextstrain provide an
+overview of how to use the interactive dashboards hosted on the website
+and Nextstrain’s tools for your phylogenetic analyses. Also included are
+tutorials and how-to guides on topics ranging from creating workflows to
+sharing your analyses with the wider scientific community. You can
+access these resources via Nextstrain’s website here: <a
+href="https://docs.nextstrain.org/en/latest/"
+title="Visit Nextstrain">https://docs.nextstrain.org/en/latest/</a>.</p>
+<p>UShER — UShER is a program for phylogenetic placements of SARS-CoV-2,
+RSV, and Mpox sequences. The online genome browser is hosted by the UCSC
+website here: <a href="https://genome.ucsc.edu/cgi-bin/hgPhyloPlace"
+title="Visit UShER">https://genome.ucsc.edu/cgi-bin/hgPhyloPlace</a>.</p>
+<p>More information on UShER and associated programs can be found on the
+GitHub repository here: <a href="https://github.com/yatisht/usher"
+title="View UShER resouces">https://github.com/yatisht/usher</a>.</p>
+<ul>
+<li>For further reading, consult the following journal article:
+Turakhia, Y., Thornlow, B., Hinrichs, A. S., De Maio, N., Gozashti, L.,
+Lanfear, R., Haussler, D., &amp; Corbett-Detig, R. (2021). Ultrafast
+Sample placement on Existing tRees (UShER) enables real-time
+phylogenetics for the SARS-CoV-2 pandemic. Nature Genetics, 53(6),
+Article 6. <a href="https://doi.org/10.1038/s41588-021-00862-7"
+title="Review Journal Article">https://doi.org/10.1038/s41588-021-00862-7</a></li>
+</ul>
+</div>
+<div id="section-glossary-of-terms-associated-with-genomic-epidemiology"
+class="section level2">
+<h2>Glossary of Terms Associated with Genomic Epidemiology</h2>
+<p><strong>Clade</strong> — Groups or subgroups of sequences that share
+a common ancestor.</p>
+<p><strong>Consensus genome</strong> — An imperfect summary of
+within-host pathogen genetic diversity that represents the most frequent
+nucleotides at each site in the genome.</p>
+<p><strong>Contextual data</strong> — Sequence data from pathogens
+outside of the investigation that are used to build the “backbone” of a
+phylogenetic tree.</p>
+<p><strong>Evolutionary rate</strong> — The rate at which mutations
+accumulate after undergoing selection. At the pathogen level, this rate
+is subject to replication time, population size, and selection
+pressures. Sampling schemes may also influence the apparent evolutionary
+rate. Infrequent sampling allows more time for the population to select
+against deleterious variations, and intensive sampling may capture a
+higher proportion of (potentially) deleterious mutations. Infrequent or
+intensive sampling thus inaccurately estimates the evolutionary
+rate.</p>
+<p><strong>Mutation rate</strong> — The rate at which a pathogen’s DNA
+or RNA polymerase makes replication errors.</p>
+<p><strong>Phylogenetic placement</strong> — Similar in appearance to a
+phylogenetic tree, a phylogenetic placement adds observed sequencing
+data to an existing phylogenetic tree (as used in UShER).</p>
+<p><strong>Phylogenetic trees</strong> — A diagram used to describe the
+genetic relationships between pathogens. Tips (leaves) represent
+observed samples, nodes represent inferred common ancestors, and
+branches connect nodes to tips, the length of which represents either
+number of mutations or time.</p>
+<p><strong>Root (phylogenetic tree)</strong> — The representation of the
+inferred ancestor for all sequences in the dataset.</p>
+<p><strong>Root-to-tip distance</strong> — A measure of genetic
+divergence calculated from the number of different mutations between the
+root (ancestor) and the tip (relevant sequence).</p>
+<p><strong>Substitution</strong> — A mutation that has become completely
+dominant or “fixed” in a population.</p>
+<p><strong>Transmission bottleneck</strong> — A phenomenon in which only
+a portion of the within-host pathogen genetic diversity is passed from
+an infected individual to a recipient.</p>
+</div>
+<div id="section-references" class="section level2">
+<h2>References</h2>
+<div style="text-indent: -40px; padding-left: 40px;">
+<p>Campbell, E. M., Boyles, A., Shankar, A., Kim, J., Knyazev, S.,
+Cintron, R., &amp; Switzer, W. M. (2021). MicrobeTrace: Retooling
+molecular epidemiology for rapid public health response. PLOS
+Computational Biology, 17(9), e1009300. <a
+href="https://doi.org/10.1371/journal.pcbi.1009300"
+title="Visit Site">https://doi.org/10.1371/journal.pcbi.1009300</a></p>
+<p>Hill, V., Ruis, C., Bajaj, S., Pybus, O. G., &amp; Kraemer, M. U. G.
+(2021). Progress and challenges in virus genomic epidemiology. Trends in
+Parasitology, 37(12), 1038–1049. <a
+href="https://doi.org/10.1016/j.pt.2021.08.007"
+title="Visit Site">https://doi.org/10.1016/j.pt.2021.08.007</a></p>
+<p>Suchard, M. A., Lemey, P., Baele, G., Ayres, D. L., Drummond, A. J.,
+&amp; Rambaut, A. (2018). Bayesian phylogenetic and phylodynamic data
+integration using BEAST 1.10. Virus Evolution, 4(1), vey016. <a
+href="https://doi.org/10.1093/ve/vey016"
+title="Visit Site">https://doi.org/10.1093/ve/vey016</a></p>
+<p>Turakhia, Y., Thornlow, B., Hinrichs, A. S., De Maio, N., Gozashti,
+L., Lanfear, R., Haussler, D., &amp; Corbett-Detig, R. (2021). Ultrafast
+Sample placement on Existing tRees (UShER) enables real-time
+phylogenetics for the SARS-CoV-2 pandemic. Nature Genetics, 53(6),
+Article 6. <a href="https://doi.org/10.1038/s41588-021-00862-7"
+title="Visit Site">https://doi.org/10.1038/s41588-021-00862-7</a></p>
+<p>Yu, G., Smith, D. K., Zhu, H., Guan, Y., &amp; Lam, T. T.-Y. (2017).
+ggtree: An r package for visualization and annotation of phylogenetic
+trees with their covariates and other associated data. Methods in
+Ecology and Evolution, 8(1), 28–36. <a
+href="https://doi.org/10.1111/2041-210X.12628"
+title="Visit Site">https://doi.org/10.1111/2041-210X.12628</a></p>
+</div>
+<p>
+<script type="application/shiny-prerendered" data-context="server-start">
+
+# Possible websites
+# This would allow to embed a tutorial into a shiny app
+# https://stackoverflow.com/questions/55596637/how-do-i-embed-tutorial-questions-from-learnr-into-a-full-shiny-app
+
+library(learnr)
+# library(gradethis)
+# tutorial_options(exercise.checker = gradethis::grade_learnr)
+library(ggtree)
+library(ape)
+library(tibble)
+library(tidyverse)
+# library()
+#### quiz code to identifying_parts ####
+# create tree data
+ztr <- rtree(10)
+# create tree
+zgg <-ggtree(ztr)
+# extract tree data
+zggd <-ztr %>% as_tibble()
+# create col to remove t from label
+zggd_2 <- zgg$data %>% mutate(label_2=label, label_2=gsub('t','',label_2)) %>% as_tibble()
+# create tree and merge above data
+zgg <-ggtree(ztr) %<+% zggd_2 +
+  geom_tiplab(aes(label=label_2))
+# find the farthest tip
+longestbranch <-zggd_2 %>% filter(x==max(x) & isTip==TRUE) %>% select(10) %>% as.character()
+# create answers by creating a string and then removing sub-strings defined as answers
+NOs<-seq(1:10) %>% as.character()
+st1 <-NOs %>% str_remove(longestbranch) %>% as.numeric %>% na.exclude(NOs) %>% as.character()
+answer1 <-sample(st1,1)
+st2 <-st1 %>% str_remove(answer1) %>% as.numeric %>% na.exclude(NOs) %>% as.character()
+answer2 <-sample(st2,1)
+st3 <-st2 %>% str_remove(answer2) %>% as.numeric %>% na.exclude(NOs) %>% as.character()
+answer3 <-sample(st3,1)
+############ CLADES ################
+ztr_cl <- rtree(10)
+# create tree
+zgg_cl <-ggtree(ztr_cl)
+# extract tree data
+zggd_cl <-ztr_cl %>% as_tibble()
+#grab data from the tree
+zggd_2_cl <- zgg_cl$data 
+
+clade <-zggd_2_cl %>% filter(isTip!=F) %>% filter(x==min(x) & isTip==TRUE) %>% select(1) %>% as.character()
+
+while(clade == 11){
+  
+  ztr_cl <- rtree(10)
+  zgg_cl <- ggtree(ztr_cl)
+  zggd_cl <- ztr_cl %>% as_tibble()
+  zggd_2_cl <- zgg_cl$data
+  clade <- zggd_2_cl %>% filter(isTip!=F) %>% filter(x==min(x) & isTip == TRUE) %>% select(1) %>% as.character()
+}
+zgg_cl <- ggtree(ztr_cl) %<+% zggd_2_cl +
+  geom_text(aes(label = node), hjust = -0.3)+
+  theme(panel.grid.minor = element_line(colour="snow3", size=0.3))+
+  scale_x_continuous(minor_breaks = seq(-1 , 5, 0.1),breaks =seq(-1 , 5, 5))
+
+
+clade_values_0 <-zggd_2_cl$node %>% as.character()
+
+clade_values_1 <-clade_values_0 %>% str_remove(clade) %>% as.numeric %>% na.exclude(NOs) %>% as.character()
+clade_an1 <-sample(clade_values_1,1)
+
+clade_values_2 <-clade_values_1 %>% str_remove(clade_an1) %>% as.numeric %>% na.exclude(NOs) %>% as.character()
+clade_an2 <-sample(clade_values_2,1)
+
+clade_values_3 <-clade_values_2 %>% str_remove(clade_an2) %>% as.numeric %>% na.exclude(NOs) %>% as.character()
+clade_an3 <-sample(clade_values_3,1)
+
+
+
+
+
+
+#######
+knitr::opts_chunk$set(echo = FALSE)
+# Change font size on image captions
+# https://stackoverflow.com/questions/45018397/changing-the-font-size-of-figure-captions-in-rmarkdown-html-output
+
+# learnr tutorial
+# https://www.google.com/search?q=learnr+packate&rlz=1C1UEAD_enUS1026US1026&oq=learnr+packate&aqs=chrome..69i57j0i13i30i395j0i5i13i30i395l4j0i8i13i30i395l4.11997759j1j15&sourceid=chrome&ie=UTF-8&safe=active&ssui=on#fpstate=ive&vld=cid:9c634694,vid:gwu63_WO7O8
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::register_http_handlers(session, metadata = NULL)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::prepare_tutorial_state(session)
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::i18n_observe_tutorial_language(input, session)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+session$onSessionEnded(function() {
+        learnr:::event_trigger(session, "session_stop")
+      })
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "Acquiring_Mutations_Quiz-1", 
+    question = structure("Which describes a change that reduces pathogen survial and replication?", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_55cf264", 
+        option = "neutral", value = "neutral", label = structure("neutral", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_8af1d88", 
+        option = "beneficial", value = "beneficial", label = structure("beneficial", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_929ec8e", 
+        option = "deleterious", value = "deleterious", label = structure("deleterious", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c1bcb14", 
+        option = "damaging", value = "damaging", label = structure("damaging", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Acquiring_Mutations_Quiz-1-answer", question = "Acquiring_Mutations_Quiz-1"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 1230092845.42719, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "Acquiring_Mutations_Quiz-2", 
+    question = structure("Select all that apply: Which of the following is how pathogens acquire new genetic material:", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_7fb052b", 
+        option = "transcriptional errors", value = "transcriptional errors", 
+        label = structure("transcriptional errors", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_64302a2", 
+        option = "recombination", value = "recombination", label = structure("recombination", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c13488d", 
+        option = "conjugation", value = "conjugation", label = structure("conjugation", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_dca9b25", 
+        option = "damage", value = "damage", label = structure("damage", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect. Be sure to select every correct answer.", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Acquiring_Mutations_Quiz-2-answer", question = "Acquiring_Mutations_Quiz-2"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 156297775.427218, options = list()), class = c("learnr_checkbox", 
+"tutorial_question")), session = session)
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "Acquiring_Mutations_Quiz-3", 
+    question = structure("True or False: If the changes continue to benefit the pathogens in the new host, the changes are conserved and transmitted to the next host.", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_859c8", 
+        option = "True", value = "True", label = structure("True", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c725ddf", 
+        option = "False", value = "False", label = structure("False", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Acquiring_Mutations_Quiz-3-answer", question = "Acquiring_Mutations_Quiz-3"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 1410771973.84306, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "sortable_rank", label = "Mutation_Notation_Quiz-1", 
+    question = structure("Sort the following into the standardized protein nomenclature", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_70a024b", 
+        option = c("Protein", "original amino acid", "the numeric location of the amino acid", 
+        "new amino acid"), value = c("Protein", "original amino acid", 
+        "the numeric location of the amino acid", "new amino acid"
+        ), label = structure("Protein\noriginal amino acid\nthe numeric location of the amino acid\nnew amino acid", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_f6a2fb3", 
+        option = c("new amino acid", "the numeric location of the amino acid", 
+        "original amino acid", "Protein"), value = c("new amino acid", 
+        "the numeric location of the amino acid", "original amino acid", 
+        "Protein"), label = structure("new amino acid\nthe numeric location of the amino acid\noriginal amino acid\nProtein", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = structure("Other direction", html = TRUE, class = c("html", 
+        "character")), type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("Submit Answer", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Try Again", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Mutation_Notation_Quiz-1-answer", question = "Mutation_Notation_Quiz-1"), 
+    loading = structure("<strong>Loading:<\u002fstrong>\nSort the following into the standardized protein nomenclature\n<br/><br/><br/>", html = TRUE, class = c("html", 
+    "character")), random_answer_order = TRUE, allow_retry = TRUE, 
+    seed = 1251779446.91709, options = structure(list(), class = "sortable_options")), class = c("sortable_rank", 
+"tutorial_question")), session = session)
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "Mutation_Notation_Quiz-2", 
+    question = structure("Which of the following notates a mutation that occured on the spike protein in which a asparagine (N) encoded by nuceoide 501 was changed to a tyrosine (Y).", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_4364caa", 
+        option = "P:Y501N", value = "P:Y501N", label = structure("P:Y501N", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_6ecc009", 
+        option = "S:N501Y", value = "S:N501Y", label = structure("S:N501Y", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_75cfeb3", 
+        option = "S:Y501N", value = "S:Y501N", label = structure("S:Y501N", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_e1e698d", 
+        option = "P:N501Y", value = "P:N501Y", label = structure("P:N501Y", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Mutation_Notation_Quiz-2-answer", question = "Mutation_Notation_Quiz-2"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 1274526387.4065, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "Using_Sequencing_Data_in_a_Disease_Investigation-1", 
+    question = structure("Select all that apply: Genomic sequencing data cannot be used to definitvely rule-in links between cases because…", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_a541b01", 
+        option = "Transmission events do not always occur simultaneously with genetic changes", 
+        value = "Transmission events do not always occur simultaneously with genetic changes", 
+        label = structure("Transmission events do not always occur simultaneously with genetic changes", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_56eceec", 
+        option = "Only epidemiological data is needed infer disease tranmission", 
+        value = "Only epidemiological data is needed infer disease tranmission", 
+        label = structure("Only epidemiological data is needed infer disease tranmission", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_a057928", 
+        option = "Genomic data can not distinguish if two cases are related", 
+        value = "Genomic data can not distinguish if two cases are related", 
+        label = structure("Genomic data can not distinguish if two cases are related", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ab5469e", 
+        option = "Not all cases are sequenced", value = "Not all cases are sequenced", 
+        label = structure("Not all cases are sequenced", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect. Be sure to select every correct answer.", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Using_Sequencing_Data_in_a_Disease_Investigation-1-answer", 
+        question = "Using_Sequencing_Data_in_a_Disease_Investigation-1"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 1161510256.95913, options = list()), class = c("learnr_checkbox", 
+"tutorial_question")), session = session)
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "Using_Sequencing_Data_in_a_Disease_Investigation-2", 
+    question = structure("Genomic sequencing data is a powerful tool when paired with epidemiological data.", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_f4516af", 
+        option = "True", value = "True", label = structure("True", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c867edd", 
+        option = "False", value = "False", label = structure("False", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Using_Sequencing_Data_in_a_Disease_Investigation-2-answer", 
+        question = "Using_Sequencing_Data_in_a_Disease_Investigation-2"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 1098349548.98854, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "Using_Sequencing_Data_in_a_Disease_Investigation-3", 
+    question = structure("Genomic sequencing data can be used to rule-out case linkages and to defintively identify sequential transmission.", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_48a6157", 
+        option = "True", value = "True", label = structure("True", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_5c80bf0", 
+        option = "False", value = "False", label = structure("False", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Using_Sequencing_Data_in_a_Disease_Investigation-3-answer", 
+        question = "Using_Sequencing_Data_in_a_Disease_Investigation-3"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 373458480.326095, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "The_Role_of_Genomic_Epidemiology_in_Public_Health-1", 
+    question = structure("Genomic epidemiology allows us to analyze disease characteristics and helps determine the spread and transmission of disease which can be used to improve or protect the health of the public.", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_a0808bc", 
+        option = "True", value = "True", label = structure("True", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_83f44e7", 
+        option = "False", value = "False", label = structure("False", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "The_Role_of_Genomic_Epidemiology_in_Public_Health-1-answer", 
+        question = "The_Role_of_Genomic_Epidemiology_in_Public_Health-1"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 1441974080.82853, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "The_Role_of_Genomic_Epidemiology_in_Public_Health-2", 
+    question = structure("Using genomic epidemiology in parellel with other surveillance methods can assess the health of a community.", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_5070a7f", 
+        option = "True", value = "True", label = structure("True", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c0d32a9", 
+        option = "False", value = "False", label = structure("False", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "The_Role_of_Genomic_Epidemiology_in_Public_Health-2-answer", 
+        question = "The_Role_of_Genomic_Epidemiology_in_Public_Health-2"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 204954361.404561, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "sortable_rank", label = "Sampling-1", 
+    question = structure("<p><strong>Sort the following sampling methods in the order seen below:<\u002fstrong><\u002fp>\n<ol>\n<li>\n<p>A quick and easy method commonly used in public health<\u002fp>\n<\u002fli>\n<li>\n<p>A sampling method involving the proportion of samples from diverse locations and times chosen for sequencing.<\u002fp>\n<\u002fli>\n<li>\n<p>A sampling method in which points of entry from a wide geographic area are selected to collect samples that may lead to a greater diversity<\u002fp>\n<\u002fli>\n<li>\n<p>A proportion of samples are selected for sequencing independent of any associated data, and every sample has an equal chance of selection.<\u002fp>\n<\u002fli>\n<\u002fol>\n", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_e75b1ef", 
+        option = c("Opportunistic (Convenience) Sampling", "Location and Time-informed Sampling", 
+        "Points of Entry Sampling", "Random Sampling"), value = c("Opportunistic (Convenience) Sampling", 
+        "Location and Time-informed Sampling", "Points of Entry Sampling", 
+        "Random Sampling"), label = structure("Opportunistic (Convenience) Sampling\nLocation and Time-informed Sampling\nPoints of Entry Sampling\nRandom Sampling", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("Submit Answer", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Try Again", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Sampling-1-answer", question = "Sampling-1"), 
+    loading = structure("<p><strong>Loading:<\u002fstrong>\n<strong>Sort the following sampling methods in the order seen below:<\u002fstrong><\u002fp>\n<ol>\n<li>\n<p>A quick and easy method commonly used in public health<\u002fp>\n<\u002fli>\n<li>\n<p>A sampling method involving the proportion of samples from diverse locations and times chosen for sequencing.<\u002fp>\n<\u002fli>\n<li>\n<p>A sampling method in which points of entry from a wide geographic area are selected to collect samples that may lead to a greater diversity<\u002fp>\n<\u002fli>\n<li>\n<p>A proportion of samples are selected for sequencing independent of any associated data, and every sample has an equal chance of selection.\n<br/><br/><br/><\u002fp>\n<\u002fli>\n<\u002fol>\n", html = TRUE, class = c("html", 
+    "character")), random_answer_order = TRUE, allow_retry = TRUE, 
+    seed = 1022223262.02399, options = structure(list(), class = "sortable_options")), class = c("sortable_rank", 
+"tutorial_question")), session = session)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "Sampling-2", question = structure("Contextual genomic data serve as controls by bringing into perspective other sequences that may already be circulating around the nation.", html = TRUE, class = c("html", 
+"character")), answers = list(structure(list(id = "lnr_ans_609dbb2", 
+    option = "True", value = "True", label = structure("True", html = TRUE, class = c("html", 
+    "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_b857498", 
+    option = "False", value = "False", label = structure("False", html = TRUE, class = c("html", 
+    "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+"tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+"character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+"character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+"character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+"character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+"character")), message = NULL, post_message = NULL), ids = list(
+    answer = "Sampling-2-answer", question = "Sampling-2"), loading = NULL, 
+    random_answer_order = FALSE, allow_retry = TRUE, seed = 1115301232.48065, 
+    options = list()), class = c("learnr_radio", "tutorial_question"
+)), session = session)
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "MSA_Methods-1", 
+    question = structure("Fill in the blank: The _____ _____ in creating a phylogentic tree is aligning sequences also known as multiple sequence alignment (MSA)", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_d6c90f7", 
+        option = "second step", value = "second step", label = structure("second step", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_f6da48b", 
+        option = "first step", value = "first step", label = structure("first step", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "MSA_Methods-1-answer", question = "MSA_Methods-1"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 767594197.642561, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "MSA_Methods-2", 
+    question = structure("Select all that apply: What are the two common methods in which phylogenetic trees are constructed?", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_e339bd9", 
+        option = "Distance Matrix", value = "Distance Matrix", 
+        label = structure("Distance Matrix", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_4987d52", 
+        option = "Farther Matrix", value = "Farther Matrix", 
+        label = structure("Farther Matrix", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_cc27cb3", 
+        option = "Maximum Likelihood (ML)", value = "Maximum Likelihood (ML)", 
+        label = structure("Maximum Likelihood (ML)", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_fbdc7e2", 
+        option = "Certain Likelihood", value = "Certain Likelihood", 
+        label = structure("Certain Likelihood", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect. Be sure to select every correct answer.", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "MSA_Methods-2-answer", question = "MSA_Methods-2"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 1489271831.3065, options = list()), class = c("learnr_checkbox", 
+"tutorial_question")), session = session)
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "MSA_Methods-3", 
+    question = structure("Mutiple Choice: Which of the two methods give a better representation of evolutionary relationships?", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_d189f11", 
+        option = "Maximum Likelihood (ML)", value = "Maximum Likelihood (ML)", 
+        label = structure("Maximum Likelihood (ML)", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b268f72", 
+        option = "Distance Matrix", value = "Distance Matrix", 
+        label = structure("Distance Matrix", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "MSA_Methods-3-answer", question = "MSA_Methods-3"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 1087797603.99345, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "sortable_rank", label = "web-based_tools-1", 
+    question = structure("<p><strong>Sort the following web-based tools in the order seen below:<\u002fstrong><\u002fp>\n<ol>\n<li>\n<p>MicrobeTrace<\u002fp>\n<\u002fli>\n<li>\n<p>BEAST<\u002fp>\n<\u002fli>\n<li>\n<p>Usher<\u002fp>\n<\u002fli>\n<li>\n<p>ggtree<\u002fp>\n<\u002fli>\n<li>\n<p>Nextstrain<\u002fp>\n<\u002fli>\n<\u002fol>\n", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_aba7b15", 
+        option = c("Creates network diagrams using both epidemiologic and genomic data", 
+        "Creates time-rooted trees using Bayesian methods and allows for phylodynamics", 
+        "Quickly places sequencing on an existing phylogenetic tree", 
+        "This is an R package that displays phylogenetic trees.", 
+        "Uses Augur and Auspice, two data analysis tools, to construct phylogenetic tools"
+        ), value = c("Creates network diagrams using both epidemiologic and genomic data", 
+        "Creates time-rooted trees using Bayesian methods and allows for phylodynamics", 
+        "Quickly places sequencing on an existing phylogenetic tree", 
+        "This is an R package that displays phylogenetic trees.", 
+        "Uses Augur and Auspice, two data analysis tools, to construct phylogenetic tools"
+        ), label = structure("Creates network diagrams using both epidemiologic and genomic data\nCreates time-rooted trees using Bayesian methods and allows for phylodynamics\nQuickly places sequencing on an existing phylogenetic tree\nThis is an R package that displays phylogenetic trees.\nUses Augur and Auspice, two data analysis tools, to construct phylogenetic tools", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("Submit Answer", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Try Again", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "web-based_tools-1-answer", question = "web-based_tools-1"), 
+    loading = structure("<p><strong>Loading:<\u002fstrong>\n<strong>Sort the following web-based tools in the order seen below:<\u002fstrong><\u002fp>\n<ol>\n<li>\n<p>MicrobeTrace<\u002fp>\n<\u002fli>\n<li>\n<p>BEAST<\u002fp>\n<\u002fli>\n<li>\n<p>Usher<\u002fp>\n<\u002fli>\n<li>\n<p>ggtree<\u002fp>\n<\u002fli>\n<li>\n<p>Nextstrain<\u002fp>\n<\u002fli>\n<\u002fol>\n<p><br/><br/><br/><\u002fp>\n", html = TRUE, class = c("html", 
+    "character")), random_answer_order = TRUE, allow_retry = TRUE, 
+    seed = 13459463.4937324, options = structure(list(), class = "sortable_options")), class = c("sortable_rank", 
+"tutorial_question")), session = session)
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "Annotating-1", 
+    question = structure("True or False: Phylogenetic trees should be annotated with other epidemiological data.", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_a161f3c", 
+        option = "True", value = "True", label = structure("True", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_4130b7", 
+        option = "False", value = "False", label = structure("False", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Annotating-1-answer", question = "Annotating-1"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 1041480659.01502, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "Annotating-2", 
+    question = structure("True or False: The epidemiological data to be displayed along with the phylogenetic tree is dependent on the objective of the visual, pathogen, and outbreak classification.", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_b507537", 
+        option = "True", value = "True", label = structure("True", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_ec3c45a", 
+        option = "False", value = "False", label = structure("False", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Annotating-2-answer", question = "Annotating-2"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 1640119312.73626, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "Interpreting-1", 
+    question = structure("Select all that apply: Phylogenetic trees are composed of four parts:", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_859408e", 
+        option = "root", value = "root", label = structure("root", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_15fde21", 
+        option = "limbs", value = "limbs", label = structure("limbs", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_4127906", 
+        option = "internal nodes", value = "internal nodes", 
+        label = structure("internal nodes", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_a332d69", 
+        option = "trunk", value = "trunk", label = structure("trunk", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b9c8b2f", 
+        option = "bole", value = "bole", label = structure("bole", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_75bc34e", 
+        option = "tips", value = "tips", label = structure("tips", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_c470348", 
+        option = "taproot", value = "taproot", label = structure("taproot", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_59396c6", 
+        option = "branches", value = "branches", label = structure("branches", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_cfd943", 
+        option = "leaves", value = "leaves", label = structure("leaves", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect. Be sure to select every correct answer.", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Interpreting-1-answer", question = "Interpreting-1"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 1999975997.56869, options = list()), class = c("learnr_checkbox", 
+"tutorial_question")), session = session)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "Interpreting-2", 
+    question = structure("Select all that apply to fill in the blank: The root for the tree represents the ancestral lineage and the ends or _____ of the branches represent the descendants of that ancestor.", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_9bfb155", 
+        option = "tips", value = "tips", label = structure("tips", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_1f44377", 
+        option = "limbs", value = "limbs", label = structure("limbs", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9c66f5a", 
+        option = "nodes", value = "nodes", label = structure("nodes", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_8e9e6ff", 
+        option = "leaves", value = "leaves", label = structure("leaves", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect. Be sure to select every correct answer.", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Interpreting-2-answer", question = "Interpreting-2"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 999798342.534433, options = list()), class = c("learnr_checkbox", 
+"tutorial_question")), session = session)
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "Interpreting-3", 
+    question = structure("True or False: A clade can be defined as a group that contains at least one node and all of its descendants.", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_a14cdcd", 
+        option = "True", value = "True", label = structure("True", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_b2bf499", 
+        option = "False", value = "False", label = structure("False", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Interpreting-3-answer", question = "Interpreting-3"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 1619821369.74571, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "Interpreting-4", 
+    question = structure("True or False: A single sequence may belong to many clades.", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_d76701a", 
+        option = "True", value = "True", label = structure("True", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_6d70462", 
+        option = "False", value = "False", label = structure("False", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "Interpreting-4-answer", question = "Interpreting-4"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 302606885.359088, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+ 
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "identifying_parts", 
+    question = structure("Identify the tip with the longest branch.", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_b7a87cd", 
+        option = "3", value = "3", label = structure("3", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_716cda9", 
+        option = "4", value = "4", label = structure("4", html = TRUE, class = c("html", 
+        "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9e5cc79", 
+        option = "7", value = "7", label = structure("7", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9efcfbf", 
+        option = "9", value = "9", label = structure("9", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+    "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+    "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+    "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+    "character")), message = NULL, post_message = NULL), ids = list(
+        answer = "identifying_parts-answer", question = "identifying_parts"), 
+    loading = NULL, random_answer_order = FALSE, allow_retry = TRUE, 
+    seed = 1385840483.85467, options = list()), class = c("learnr_radio", 
+"tutorial_question")), session = session)
+</script>
+
+
+<script type="application/shiny-prerendered" data-context="server">
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "clades", question = structure("Select the clades from below in which the smallest branch resides that is NOT the root.<br>*Note: Clades are numbered by their node", html = TRUE, class = c("html", 
+"character")), answers = list(structure(list(id = "lnr_ans_5b522f9", 
+    option = "5", value = "5", label = structure("5", html = TRUE, class = c("html", 
+    "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_2f6db2c", 
+    option = "10", value = "10", label = structure("10", html = TRUE, class = c("html", 
+    "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_21e32f4", 
+    option = "15", value = "15", label = structure("15", html = TRUE, class = c("html", 
+    "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_13d5229", 
+    option = "12", value = "12", label = structure("12", html = TRUE, class = c("html", 
+    "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+"tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
+"character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
+"character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
+"character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
+"character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
+"character")), message = NULL, post_message = NULL), ids = list(
+    answer = "clades-answer", question = "clades"), loading = NULL, 
+    random_answer_order = FALSE, allow_retry = TRUE, seed = 887166457.086881, 
+    options = list()), class = c("learnr_radio", "tutorial_question"
+)), session = session)
+</script>
+</p>
+<!--html_preserve-->
+<script type="application/shiny-prerendered" data-context="dependencies">
+{"type":"list","attributes":{},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["header-attrs"]},{"type":"character","attributes":{},"value":["2.31"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["rmd/h/pandoc"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["header-attrs.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["rmarkdown"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["2.31"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["jquery"]},{"type":"character","attributes":{},"value":["3.6.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["lib/3.6.0"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["jquery-3.6.0.min.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["jquerylib"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.1.4"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["bootstrap"]},{"type":"character","attributes":{},"value":["3.3.5"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["rmd/h/bootstrap"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["viewport"]}},"value":[{"type":"character","attributes":{},"value":["width=device-width, initial-scale=1"]}]},{"type":"character","attributes":{},"value":["js/bootstrap.min.js","shim/html5shiv.min.js","shim/respond.min.js"]},{"type":"character","attributes":{},"value":["css/cerulean.min.css"]},{"type":"character","attributes":{},"value":["<style>h1 {font-size: 34px;}\n       h1.title {font-size: 38px;}\n       h2 {font-size: 30px;}\n       h3 {font-size: 24px;}\n       h4 {font-size: 18px;}\n       h5 {font-size: 16px;}\n       h6 {font-size: 12px;}\n       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}\n       pre:not([class]) { background-color: white }<\/style>"]},{"type":"NULL"},{"type":"character","attributes":{},"value":["rmarkdown"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["2.31"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["pagedtable"]},{"type":"character","attributes":{},"value":["1.1"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["rmd/h/pagedtable-1.1"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["js/pagedtable.js"]},{"type":"character","attributes":{},"value":["css/pagedtable.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["rmarkdown"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["2.31"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["highlightjs"]},{"type":"character","attributes":{},"value":["9.12.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["rmd/h/highlightjs"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["highlight.js"]},{"type":"character","attributes":{},"value":["textmate.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["rmarkdown"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["2.31"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["tutorial"]},{"type":"character","attributes":{},"value":["0.11.5"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["lib/tutorial"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["tutorial.js"]},{"type":"character","attributes":{},"value":["tutorial.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["learnr"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.11.5"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["i18n"]},{"type":"character","attributes":{},"value":["21.6.10"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["lib/i18n"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["i18next.min.js","tutorial-i18n-init.js"]},{"type":"NULL"},{"type":"character","attributes":{},"value":["<script id=\"i18n-cstm-trns\" type=\"application/json\">{\"language\":\"en\",\"resources\":{\"en\":{\"translation\":{\"button\":{\"runcode\":\"Run Code\",\"runcodetitle\":\"$t(button.runcode) ({{kbd}})\",\"hint\":\"Hint\",\"hint_plural\":\"Hints\",\"hinttitle\":\"$t(button.hint)\",\"hintnext\":\"Next Hint\",\"hintprev\":\"Previous Hint\",\"solution\":\"Solution\",\"solutiontitle\":\"$t(button.solution)\",\"copyclipboard\":\"Copy to Clipboard\",\"startover\":\"Start Over\",\"startovertitle\":\"$t(button.startover)\",\"continue\":\"Continue\",\"submitanswer\":\"Submit Answer\",\"submitanswertitle\":\"$t(button.submitanswer)\",\"previoustopic\":\"Previous Topic\",\"nexttopic\":\"Next Topic\",\"questionsubmit\":\"$t(button.submitanswer)\",\"questiontryagain\":\"Try Again\"},\"text\":{\"startover\":\"Start Over\",\"areyousure\":\"Are you sure you want to start over? (all exercise progress will be reset)\",\"youmustcomplete\":\"You must complete the\",\"exercise\":\"exercise\",\"exercise_plural\":\"exercises\",\"inthissection\":\"in this section before continuing.\",\"code\":\"Code\",\"enginecap\":\"{{engine}} $t(text.code)\",\"quiz\":\"Quiz\",\"blank\":\"blank\",\"blank_plural\":\"blanks\",\"exercisecontainsblank\":\"This exercise contains {{count}} $t(text.blank).\",\"pleasereplaceblank\":\"Please replace {{blank}} with valid code.\",\"unparsable\":\"It looks like this might not be valid R code. R cannot determine how to turn your text into a complete command. You may have forgotten to fill in a blank, to remove an underscore, to include a comma between arguments, or to close an opening <code>&quot;<\\/code>, <code>'<\\/code>, <code>(<\\/code> or <code>{<\\/code> with a matching <code>&quot;<\\/code>, <code>'<\\/code>, <code>)<\\/code> or <code>}<\\/code>.\\n\",\"unparsablequotes\":\"<p>It looks like your R code contains specially formatted quotation marks or &quot;curly&quot; quotes (<code>{{character}}<\\/code>) around character strings, making your code invalid. R requires character values to be contained in straight quotation marks (<code>&quot;<\\/code> or <code>'<\\/code>).<\\/p> {{code}} <p>Don't worry, this is a common source of errors when you copy code from another app that applies its own formatting to text. You can try replacing the code on that line with the following. There may be other places that need to be fixed, too.<\\/p> {{suggestion}}\\n\",\"unparsableunicode\":\"<p>It looks like your R code contains an unexpected special character (<code>{{character}}<\\/code>) that makes your code invalid.<\\/p> {{code}} <p>Sometimes your code may contain a special character that looks like a regular character, especially if you copy and paste the code from another app. Try deleting the special character from your code and retyping it manually.<\\/p>\\n\",\"unparsableunicodesuggestion\":\"<p>It looks like your R code contains an unexpected special character (<code>{{character}}<\\/code>) that makes your code invalid.<\\/p> {{code}} <p>Sometimes your code may contain a special character that looks like a regular character, especially if you copy and paste the code from another app. You can try replacing the code on that line with the following. There may be other places that need to be fixed, too.<\\/p> {{suggestion}}\\n\",\"and\":\"and\",\"or\":\"or\",\"listcomma\":\", \",\"oxfordcomma\":\",\"}}},\"fr\":{\"translation\":{\"button\":{\"runcode\":\"Lancer le Code\",\"runcodetitle\":\"$t(button.runcode) ({{kbd}})\",\"hint\":\"Indication\",\"hint_plural\":\"Indications\",\"hinttitle\":\"$t(button.hint)\",\"hintnext\":\"Indication Suivante\",\"hintprev\":\"Indication Précédente\",\"solution\":\"Solution\",\"solutiontitle\":\"$t(button.solution)\",\"copyclipboard\":\"Copier dans le Presse-papier\",\"startover\":\"Recommencer\",\"startovertitle\":\"$t(button.startover)\",\"continue\":\"Continuer\",\"submitanswer\":\"Soumettre\",\"submitanswertitle\":\"$t(button.submitanswer)\",\"previoustopic\":\"Chapitre Précédent\",\"nexttopic\":\"Chapitre Suivant\",\"questionsubmit\":\"$t(button.submitanswer)\",\"questiontryagain\":\"Réessayer\"},\"text\":{\"startover\":\"Recommencer\",\"areyousure\":\"Êtes-vous certains de vouloir recommencer? (La progression sera remise à zéro)\",\"youmustcomplete\":\"Vous devez d'abord compléter\",\"exercise\":\"l'exercice\",\"exercise_plural\":\"des exercices\",\"inthissection\":\"de cette section avec de continuer.\",\"code\":\"Code\",\"enginecap\":\"$t(text.code) {{engine}}\",\"quiz\":\"Quiz\",\"and\":\"et\",\"or\":\"ou\",\"oxfordcomma\":\"\"}}},\"es\":{\"translation\":{\"button\":{\"runcode\":\"Ejecutar código\",\"runcodetitle\":\"$t(button.runcode) ({{kbd}})\",\"hint\":\"Pista\",\"hint_plural\":\"Pistas\",\"hinttitle\":\"$t(button.hint)\",\"hintnext\":\"Siguiente pista\",\"hintprev\":\"Pista anterior\",\"solution\":\"Solución\",\"solutiontitle\":\"$t(button.solution)\",\"copyclipboard\":\"Copiar al portapapeles\",\"startover\":\"Reiniciar\",\"startovertitle\":\"$t(button.startover)\",\"continue\":\"Continuar\",\"submitanswer\":\"Enviar respuesta\",\"submitanswertitle\":\"$t(button.submitanswer)\",\"previoustopic\":\"Tema anterior\",\"nexttopic\":\"Tema siguiente\",\"questionsubmit\":\"$t(button.submitanswer)\",\"questiontryagain\":\"Volver a intentar\"},\"text\":{\"startover\":\"Reiniciar\",\"areyousure\":\"¿De verdad quieres empezar de nuevo? (todo el progreso del ejercicio se perderá)\",\"youmustcomplete\":\"Debes completar\",\"exercise\":\"el ejercicio\",\"exercise_plural\":\"los ejercicios\",\"inthissection\":\"en esta sección antes de continuar.\",\"code\":\"Código\",\"enginecap\":\"$t(text.code) {{engine}}\",\"quiz\":\"Cuestionario\",\"and\":\"y\",\"or\":\"o\",\"oxfordcomma\":\"\"}}},\"pt\":{\"translation\":{\"button\":{\"runcode\":\"Executar código\",\"runcodetitle\":\"$t(button.runcode) ({{kbd}})\",\"hint\":\"Dica\",\"hint_plural\":\"Dicas\",\"hinttitle\":\"$t(button.hint)\",\"hintnext\":\"Próxima dica\",\"hintprev\":\"Dica anterior\",\"solution\":\"Solução\",\"solutiontitle\":\"$t(button.solution)\",\"copyclipboard\":\"Copiar para a área de transferência\",\"startover\":\"Reiniciar\",\"startovertitle\":\"$t(button.startover)\",\"continue\":\"Continuar\",\"submitanswer\":\"Enviar resposta\",\"submitanswertitle\":\"$t(button.submitanswer)\",\"previoustopic\":\"Tópico anterior\",\"nexttopic\":\"Próximo tópico\",\"questionsubmit\":\"$t(button.submitanswer)\",\"questiontryagain\":\"Tentar novamente\"},\"text\":{\"startover\":\"Reiniciar\",\"areyousure\":\"Tem certeza que deseja começar novamente? (todo o progresso feito será perdido)\",\"youmustcomplete\":\"Você deve completar\",\"exercise\":\"o exercício\",\"exercise_plural\":\"os exercícios\",\"inthissection\":\"nesta seção antes de continuar.\",\"code\":\"Código\",\"enginecap\":\"$t(text.code) {{engine}}\",\"quiz\":\"Quiz\",\"and\":\"e\",\"or\":\"ou\",\"oxfordcomma\":\"\"}}},\"tr\":{\"translation\":{\"button\":{\"runcode\":\"Çalıştırma Kodu\",\"runcodetitle\":\"$t(button.runcode) ({{kbd}})\",\"hint\":\"Ipucu\",\"hint_plural\":\"İpuçları\",\"hinttitle\":\"$t(button.hint)\",\"hintnext\":\"Sonraki İpucu\",\"hintprev\":\"Önceki İpucu\",\"solution\":\"Çözüm\",\"solutiontitle\":\"$t(button.solution)\",\"copyclipboard\":\"Pano'ya Kopyala\",\"startover\":\"Baştan Başlamak\",\"startovertitle\":\"$t(button.startover)\",\"continue\":\"Devam et\",\"submitanswer\":\"Cevabı onayla\",\"submitanswertitle\":\"$t(button.submitanswer)\",\"previoustopic\":\"Önceki Konu\",\"nexttopic\":\"Sonraki Konu\",\"questionsubmit\":\"$t(button.submitanswer)\",\"questiontryagain\":\"Tekrar Deneyin\"},\"text\":{\"startover\":\"Baştan Başlamak\",\"areyousure\":\"Baştan başlamak istediğinizden emin misiniz? (tüm egzersiz ilerlemesi kaybolacak)\",\"youmustcomplete\":\"Tamamlamalısın\",\"exercise\":\"egzersiz\",\"exercise_plural\":\"egzersizler\",\"inthissection\":\"devam etmeden önce bu bölümde\",\"code\":\"Kod\",\"enginecap\":\"$t(text.code) {{engine}}\",\"quiz\":\"Sınav\",\"oxfordcomma\":\"\"}}},\"emo\":{\"translation\":{\"button\":{\"runcode\":\"🏃\",\"runcodetitle\":\"$t(button.runcode) ({{kbd}})\",\"hint\":\"💡\",\"hint_plural\":\"$t(button.hint)\",\"hinttitle\":\"$t(button.hint)\",\"solution\":\"🎯\",\"solutiontitle\":\"$t(button.solution)\",\"copyclipboard\":\"📋\",\"startover\":\"⏮\",\"startovertitle\":\"Start Over\",\"continue\":\"✅\",\"submitanswer\":\"🆗\",\"submitanswertitle\":\"Submit Answer\",\"previoustopic\":\"⬅\",\"nexttopic\":\"➡\",\"questionsubmit\":\"$t(button.submitanswer)\",\"questiontryagain\":\"🔁\"},\"text\":{\"startover\":\"⏮\",\"areyousure\":\"🤔\",\"youmustcomplete\":\"⚠️ 👉 🧑‍💻\",\"exercise\":\"\",\"exercise_plural\":\"\",\"inthissection\":\"\",\"code\":\"💻\",\"enginecap\":\"$t(text.code) {{engine}}\",\"oxfordcomma\":\"\"}}},\"eu\":{\"translation\":{\"button\":{\"runcode\":\"Kodea egikaritu\",\"runcodetitle\":\"$t(button.runcode) ({{kbd}})\",\"hint\":\"Laguntza\",\"hint_plural\":\"Laguntza\",\"hinttitle\":\"$t(button.hint)\",\"hintnext\":\"Aurreko laguntza\",\"hintprev\":\"Hurrengo laguntza\",\"solution\":\"Ebazpena\",\"solutiontitle\":\"$t(button.solution)\",\"copyclipboard\":\"Arbelean kopiatu\",\"startover\":\"Berrabiarazi\",\"startovertitle\":\"$t(button.startover)\",\"continue\":\"Jarraitu\",\"submitanswer\":\"Erantzuna bidali\",\"submitanswertitle\":\"$t(button.submitanswer)\",\"previoustopic\":\"Aurreko atala\",\"nexttopic\":\"Hurrengo atala\",\"questionsubmit\":\"$t(button.submitanswer)\",\"questiontryagain\":\"Berriro saiatu\"},\"text\":{\"startover\":\"Berrabiarazi\",\"areyousure\":\"Berriro hasi nahi duzu? (egindako lana galdu egingo da)\",\"youmustcomplete\":\"Aurrera egin baino lehen atal honetako\",\"exercise\":\"ariketa egin behar duzu.\",\"exercise_plural\":\"ariketak egin behar dituzu.\",\"inthissection\":\"\",\"code\":\"Kodea\",\"enginecap\":\"$t(text.code) {{engine}}\",\"quiz\":\"Galdetegia\",\"oxfordcomma\":\"\"}}},\"de\":{\"translation\":{\"button\":{\"runcode\":\"Code ausführen\",\"runcodetitle\":\"$t(button.runcode) ({{kbd}})\",\"hint\":\"Tipp\",\"hint_plural\":\"Tipps\",\"hinttitle\":\"$t(button.hint)\",\"hintnext\":\"Nächster Tipp\",\"hintprev\":\"Vorheriger Tipp\",\"solution\":\"Lösung\",\"solutiontitle\":\"$t(button.solution)\",\"copyclipboard\":\"In die Zwischenablage kopieren\",\"startover\":\"Neustart\",\"startovertitle\":\"$t(button.startover)\",\"continue\":\"Weiter\",\"submitanswer\":\"Antwort einreichen\",\"submitanswertitle\":\"$t(button.submitanswer)\",\"previoustopic\":\"Vorheriges Kapitel\",\"nexttopic\":\"Nächstes Kapitel\",\"questionsubmit\":\"$t(button.submitanswer)\",\"questiontryagain\":\"Nochmal versuchen\"},\"text\":{\"startover\":\"Neustart\",\"areyousure\":\"Bist du sicher, dass du neustarten willst? (der gesamte Lernfortschritt wird gelöscht)\",\"youmustcomplete\":\"Vervollstädinge\",\"exercise\":\"die Übung\",\"exercise_plural\":\"die Übungen\",\"inthissection\":\"in diesem Kapitel, bevor du fortfährst.\",\"code\":\"Code\",\"enginecap\":\"$t(text.code) {{engine}}\",\"quiz\":\"Quiz\",\"blank\":\"Lücke\",\"blank_plural\":\"Lücken\",\"pleasereplaceblank\":\"Bitte ersetze {{blank}} mit gültigem Code.\",\"unparsable\":\"Dies scheint kein gültiger R Code zu sein. R kann deinen Text nicht in einen gültigen Befehl übersetzen. Du hast vielleicht vergessen, die Lücke zu füllen, einen Unterstrich zu entfernen, ein Komma zwischen Argumente zu setzen oder ein eröffnendes <code>&quot;<\\/code>, <code>'<\\/code>, <code>(<\\/code> oder <code>{<\\/code> mit einem zugehörigen <code>&quot;<\\/code>, <code>'<\\/code>, <code>)<\\/code> oder <code>}<\\/code> zu schließen.\\n\",\"and\":\"und\",\"or\":\"oder\",\"listcomma\":\", \",\"oxfordcomma\":\",\"}}},\"ko\":{\"translation\":{\"button\":{\"runcode\":\"코드 실행\",\"runcodetitle\":\"$t(button.runcode) ({{kbd}})\",\"hint\":\"힌트\",\"hint_plural\":\"힌트들\",\"hinttitle\":\"$t(button.hint)\",\"hintnext\":\"다음 힌트\",\"hintprev\":\"이전 힌트\",\"solution\":\"솔루션\",\"solutiontitle\":\"$t(button.solution)\",\"copyclipboard\":\"클립보드에 복사\",\"startover\":\"재학습\",\"startovertitle\":\"$t(button.startover)\",\"continue\":\"다음 학습으로\",\"submitanswer\":\"정답 제출\",\"submitanswertitle\":\"$t(button.submitanswer)\",\"previoustopic\":\"이전 토픽\",\"nexttopic\":\"다음 토픽\",\"questionsubmit\":\"$t(button.submitanswer)\",\"questiontryagain\":\"재시도\"},\"text\":{\"startover\":\"재학습\",\"areyousure\":\"다시 시작 하시겠습니까? (모든 예제의 진행 정보가 재설정됩니다)\",\"youmustcomplete\":\"당신은 완료해야 합니다\",\"exercise\":\"연습문제\",\"exercise_plural\":\"연습문제들\",\"inthissection\":\"이 섹션을 실행하기 전에\",\"code\":\"코드\",\"enginecap\":\"$t(text.code) {{engine}}\",\"quiz\":\"퀴즈\",\"blank\":\"공백\",\"blank_plural\":\"공백들\",\"exercisecontainsblank\":\"이 연습문제에는 {{count}}개의 $t(text.blank)이 포함되어 있습니다.\",\"pleasereplaceblank\":\"{{blank}}를 유효한 코드로 바꾸십시오.\",\"unparsable\":\"이것은 유효한 R 코드가 아닐 수 있습니다. R은 텍스트를 완전한 명령으로 변환하는 방법을 결정할 수 없습니다. 당신은 공백이나 밑줄을 대체하여 채우기, 인수를 컴마로 구분하기, 또는 <code>&quot;<\\/code>, <code>'<\\/code>, <code>(<\\/code> , <code>{<\\/code>로 시작하는 구문을 닫는 <code>&quot;<\\/code>, <code>'<\\/code>, <code>)<\\/code>, <code>}<\\/code>을 잊었을 수도 있습니다.\\n\",\"and\":\"그리고\",\"or\":\"혹은\",\"listcomma\":\", \",\"oxfordcomma\":\"\"}}},\"zh\":{\"translation\":{\"button\":{\"runcode\":\"运行代码\",\"runcodetitle\":\"$t(button.runcode) ({{kbd}})\",\"hint\":\"提示\",\"hint_plural\":\"提示\",\"hinttitle\":\"$t(button.hint)\",\"hintnext\":\"下一个提示\",\"hintprev\":\"上一个提示\",\"solution\":\"答案\",\"solutiontitle\":\"$t(button.solution)\",\"copyclipboard\":\"复制到剪切板\",\"startover\":\"重新开始\",\"startovertitle\":\"$t(button.startover)\",\"continue\":\"继续\",\"submitanswer\":\"提交答案\",\"submitanswertitle\":\"$t(button.submitanswer)\",\"previoustopic\":\"上一专题\",\"nexttopic\":\"下一专题\",\"questionsubmit\":\"$t(button.submitanswer)\",\"questiontryagain\":\"再试一次\"},\"text\":{\"startover\":\"重置\",\"areyousure\":\"你确定要重新开始吗? (所有当前进度将被重置)\",\"youmustcomplete\":\"你必须完成\",\"exercise\":\"练习\",\"exercise_plural\":\"练习\",\"inthissection\":\"在进行本节之前\",\"code\":\"代码\",\"enginecap\":\"$t(text.code) {{engine}}\",\"quiz\":\"测试\",\"blank\":\"空\",\"blank_plural\":\"空\",\"exercisecontainsblank\":\"本练习包含{{count}}个$t(text.blank)\",\"pleasereplaceblank\":\"请在{{blank}}内填写恰当的代码\",\"unparsable\":\"这似乎不是有效的R代码。 R不知道如何将您的文本转换为完整的命令。 您是否忘了填空，忘了删除下划线，忘了在参数之间包含逗号，或者是忘了用<code>&quot;<\\/code>, <code>'<\\/code>, <code>)<\\/code>,<code>}<\\/code>来封闭<code>&quot;<\\/code>, <code>'<\\/code>, <code>(<\\/code>。 or <code>{<\\/code>。\\n\",\"unparsablequotes\":\"<p>您的R代码中似乎含有特殊格式的引号，或者弯引号(<code>{{character}}<\\/code>) 在字符串前后，在R中字符串应该被直引号(<code>&quot;<\\/code> 或者 <code>'<\\/code>)包裹。<\\/p> {{code}} <p>别担心，该错误经常在复制粘贴包含格式的代码时遇到， 您可以尝试将该行中的代码替换为以下代码，也许还有其他地方需要修改。<\\/p> {{suggestion}}\\n\",\"unparsableunicode\":\"<p>您的代码中似乎包含有异常字符(<code>{{character}}<\\/code>),导致代码无效。<\\/p> {{code}} <p>有时候你的代码可能含有看似正常字符的特殊字符，特别是当你复制粘贴其他来源代码的时候。 请试着删除这些特殊字符,重新输入<\\/p>\\n\",\"unparsableunicodesuggestion\":\"<p>您的代码中似乎包含有异常字符(<code>{{character}}<\\/code>),导致代码无效。<\\/p> {{code}} <p>有时候你的代码可能含有看似正常字符的特殊字符，特别是当你复制粘贴其他来源代码的时候。 请试着删除这些特殊字符,重新输入<\\/p>\\n\",\"and\":\"且\",\"or\":\"或\",\"listcomma\":\",\",\"oxfordcomma\":\",\"}}},\"pl\":{\"translation\":{\"button\":{\"runcode\":\"Uruchom kod\",\"runcodetitle\":\"$t(button.runcode) ({{kbd}})\",\"hint\":\"Podpowiedź\",\"hint_plural\":\"Podpowiedzi\",\"hinttitle\":\"$t(button.hint)\",\"hintnext\":\"Następna podpowiedź\",\"hintprev\":\"Poprzednia podpowiedź\",\"solution\":\"Rozwiązanie\",\"solutiontitle\":\"$t(button.solution)\",\"copyclipboard\":\"Kopiuj do schowka\",\"startover\":\"Zacznij od początku\",\"startovertitle\":\"$t(button.startover)\",\"continue\":\"Kontynuuj\",\"submitanswer\":\"Wyślij\",\"submitanswertitle\":\"$t(button.submitanswer)\",\"previoustopic\":\"Poprzednia sekcja\",\"nexttopic\":\"Następna sekcja\",\"questionsubmit\":\"$t(button.submitanswer)\",\"questiontryagain\":\"Spróbuj ponownie\"},\"text\":{\"startover\":\"Zacznij od początku\",\"areyousure\":\"Czy na pewno chcesz zacząć od początku? (cały postęp w zadaniu zostanie utracony)\",\"youmustcomplete\":\"Musisz ukończyć\",\"exercise\":\"ćwiczenie\",\"exercise_plural\":\"ćwiczenia\",\"inthissection\":\"w tej sekcji przed kontynuowaniem\",\"code\":\"Kod\",\"enginecap\":\"$t(text.code) {{engine}}\",\"quiz\":\"Quiz\",\"blank\":\"luka\",\"blank_plural\":\"luk(i)\",\"exercisecontainsblank\":\"To ćwiczenie zawiera {{count}} $t(text.blank).\",\"pleasereplaceblank\":\"Proszę uzupełnić {{blank}} prawidłowym kodem.\",\"unparsable\":\"Wygląda na to, że może to nie być prawidłowy kod R. R nie jest w stanie przetworzyć Twojego tekstu na polecenie. Mogłeś(-aś) zapomnieć wypełnić luki, usunąć podkreślnik, umieścić przecinka między argumentami, lub zamknąć znak <code>&quot;<\\/code>, <code>'<\\/code>, <code>(<\\/code> lub <code>{<\\/code> odpowiadającym <code>&quot;<\\/code>, <code>'<\\/code>, <code>)<\\/code> lub <code>}<\\/code>.\\n\",\"unparsablequotes\":\"<p>Wygląda na to, że Twój kod zawiera szczególnie sformatowane cudzysłowy lub cudzysłowy typograficzne (<code>{{character}}<\\/code>) przy ciągach znaków, co sprawia, że kod jest niepoprawny. R wymaga cudzysłowów prostych (<code>&quot;<\\/code> albo <code>'<\\/code>).<\\/p> {{code}} <p>Nie martw się, to powszechne źródło błędów, gdy kopiuje się kod z innego programu, który sam formatuje teskt. Możesz spróbować zastąpić swój kod następującym kodem. Mogą być też inne miejsca, które wymagają poprawienia.<\\/p> {{suggestion}}\\n\",\"unparsableunicode\":\"<p>Wygląda na to, że Twój kod zawiera niespodziewany znak specjalny (<code>{{character}}<\\/code>), co sprawia, że kod jest niepoprawny.<\\/p> {{code}} <p>Czasami Twój kod może zawierać znak specjalny, który wygląda jak zwykły znak, zwłaszcza jeśli kopiujesz kod z innego programu. Spróbuj usunąć znak specjalny i wpisać do ponownie ręcznie.<\\/p>\\n\",\"unparsableunicodesuggestion\":\"<p>Wygląda na to, że Twój kod zawiera niespodziewany znak specjalny (<code>{{character}}<\\/code>), co sprawia, że kod jest niepoprawny.<\\/p> {{code}} <p>Czasami Twój kod może zawierać znak specjalny, który wygląda jak zwykły znak, zwłaszcza jeśli kopiujesz kod z innego programu. Możesz spróbować zastąpić swój kod następującym kodem. Mogą być też inne miejsca, które wymagają poprawienia.<\\/p> {{suggestion}}\\n\",\"and\":\"i\",\"or\":\"lub\",\"listcomma\":\", \",\"oxfordcomma\":\"\"}}}}}<\/script>"]},{"type":"NULL"},{"type":"character","attributes":{},"value":["learnr"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.11.5"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["tutorial-format"]},{"type":"character","attributes":{},"value":["0.11.5"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["rmarkdown/templates/tutorial/resources"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["tutorial-format.js"]},{"type":"character","attributes":{},"value":["tutorial-format.css","rstudio-theme.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["learnr"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.11.5"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["jquery"]},{"type":"character","attributes":{},"value":["3.6.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["lib/3.6.0"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["jquery-3.6.0.min.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["jquerylib"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.1.4"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["navigation"]},{"type":"character","attributes":{},"value":["1.1"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["rmd/h/navigation-1.1"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["tabsets.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["rmarkdown"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["2.31"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["highlightjs"]},{"type":"character","attributes":{},"value":["9.12.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["rmd/h/highlightjs"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["highlight.js"]},{"type":"character","attributes":{},"value":["default.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["rmarkdown"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["2.31"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["jquery"]},{"type":"character","attributes":{},"value":["3.6.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["lib/3.6.0"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["jquery-3.6.0.min.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["jquerylib"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.1.4"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["font-awesome"]},{"type":"character","attributes":{},"value":["6.5.2"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["fontawesome"]}]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["css/all.min.css","css/v4-shims.min.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["fontawesome"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.5.3"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["bootbox"]},{"type":"character","attributes":{},"value":["5.5.2"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["lib/bootbox"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["bootbox.min.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["learnr"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.11.5"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["idb-keyvalue"]},{"type":"character","attributes":{},"value":["3.2.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["lib/idb-keyval"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["idb-keyval-iife-compat.min.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["learnr"]},{"type":"logical","attributes":{},"value":[false]},{"type":"character","attributes":{},"value":["0.11.5"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["tutorial"]},{"type":"character","attributes":{},"value":["0.11.5"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["lib/tutorial"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["tutorial.js"]},{"type":"character","attributes":{},"value":["tutorial.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["learnr"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.11.5"]}]}]}
+</script>
+<!--/html_preserve-->
+<!--html_preserve-->
+<script type="application/shiny-prerendered" data-context="execution_dependencies">
+{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages","version"]},"class":{"type":"character","attributes":{},"value":["data.frame"]},"row.names":{"type":"integer","attributes":{},"value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93]}},"value":[{"type":"character","attributes":{},"value":["ape","aplot","assertthat","backports","base","bslib","cachem","checkmate","cli","commonmark","compiler","datasets","dichromat","digest","dplyr","ellipsis","evaluate","farver","fastmap","fontawesome","forcats","fs","generics","ggfun","ggplot2","ggplotify","ggtree","glue","graphics","grDevices","grid","gridGraphics","gtable","hms","htmltools","htmlwidgets","httpuv","jquerylib","jsonlite","knitr","labeling","later","lattice","lazyeval","learnr","lifecycle","litedown","lubridate","magrittr","markdown","memoise","methods","mime","nlme","otel","parallel","patchwork","pillar","pkgconfig","promises","purrr","R6","RColorBrewer","Rcpp","readr","rlang","rmarkdown","rprojroot","rstudioapi","S7","sass","scales","shiny","sortable","stats","stringi","stringr","tibble","tidyr","tidyselect","tidytree","tidyverse","timechange","tools","treeio","tzdb","utils","vctrs","withr","xfun","xtable","yaml","yulab.utils"]},{"type":"character","attributes":{},"value":["5.8-1","0.2.3","0.2.1","1.5.1","4.4.0","0.10.0","1.1.0","2.3.4","3.6.6","2.0.0","4.4.0","4.4.0","2.0-0.1","0.6.39","1.2.1","0.3.3","1.0.5","2.1.2","1.2.0","0.5.3","1.0.1","2.1.0","0.1.4","0.1.5","4.0.3","0.1.2","3.13.0.001","1.8.1","4.4.0","4.4.0","4.4.0","0.5-1","0.3.6","1.1.4","0.5.9","1.6.4","1.6.17","0.1.4","2.0.0","1.51","0.4.3","1.4.8","0.22-9","0.2.3","0.11.5","1.0.5","0.9","1.9.5","2.0.5","2.0","2.0.1","4.4.0","0.13","3.1-169","0.2.0","4.4.0","1.3.2","1.11.1","2.0.3","1.5.0","1.2.2","2.6.1","1.1-3","1.1.1-1","2.2.0","1.2.0","2.31","2.1.1","0.18.0","0.2.2","0.4.10","1.4.0","1.13.0","0.5.0","4.4.0","1.8.7","1.6.0","3.3.1","1.3.2","1.2.1","0.4.6","2.0.0","0.4.0","4.4.0","1.28.0","0.5.0","4.4.0","0.7.3","3.0.2","0.57","1.8-8","2.3.12","0.1.4"]}]}]}
+</script>
+<!--/html_preserve-->
+</div>
+
+</article> <!-- topics -->
+
+<div class="topicsContainer">
+<div class="topicsPositioner">
+<div class="band">
+<div class="bandContent topicsListContainer">
+
+<!-- begin doc-metadata -->
+<div id="doc-metadata">
+<h1 class="title toc-ignore" style="display:none;">Genomic Epidemiology
+Tutorial</h1>
+</div>
+<!-- end doc-metadata -->
+
+</div> <!-- bandContent.topicsListContainer -->
+</div> <!-- band -->
+</div> <!-- topicsPositioner -->
+</div> <!-- topicsContainer -->
+
+
+</main> <!-- bandContent page -->
+</div> <!-- pageContent band -->
+
+
+
+<!-- Build Tabsets -->
+<script>
+$(document).ready(function () {
+  window.buildTabsets("section-TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open')
+  });
+});
+</script>
+
+<script>
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.header').parent('thead').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+</script>
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+
+</body>
+
+</html>

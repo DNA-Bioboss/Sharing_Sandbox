@@ -1,0 +1,581 @@
+---
+title: "Genomic Epidemiology Tutorial"
+output: learnr::tutorial
+progressive: true
+allow_skip: true
+runtime: shiny_prerendered
+---
+<style>
+p.caption {
+  font-size: 0.8em;
+}
+</style>
+
+```{r setup, include=FALSE}
+
+# Possible websites
+# This would allow to embed a tutorial into a shiny app
+# https://stackoverflow.com/questions/55596637/how-do-i-embed-tutorial-questions-from-learnr-into-a-full-shiny-app
+
+library(learnr)
+# library(gradethis)
+# tutorial_options(exercise.checker = gradethis::grade_learnr)
+library(ggtree)
+library(ape)
+library(tibble)
+library(tidyverse)
+# library()
+#### quiz code to identifying_parts ####
+# create tree data
+ztr <- rtree(10)
+# create tree
+zgg <-ggtree(ztr)
+# extract tree data
+zggd <-ztr %>% as_tibble()
+# create col to remove t from label
+zggd_2 <- zgg$data %>% mutate(label_2=label, label_2=gsub('t','',label_2)) %>% as_tibble()
+# create tree and merge above data
+zgg <-ggtree(ztr) %<+% zggd_2 +
+  geom_tiplab(aes(label=label_2))
+# find the farthest tip
+longestbranch <-zggd_2 %>% filter(x==max(x) & isTip==TRUE) %>% select(10) %>% as.character()
+# create answers by creating a string and then removing sub-strings defined as answers
+NOs<-seq(1:10) %>% as.character()
+st1 <-NOs %>% str_remove(longestbranch) %>% as.numeric %>% na.exclude(NOs) %>% as.character()
+answer1 <-sample(st1,1)
+st2 <-st1 %>% str_remove(answer1) %>% as.numeric %>% na.exclude(NOs) %>% as.character()
+answer2 <-sample(st2,1)
+st3 <-st2 %>% str_remove(answer2) %>% as.numeric %>% na.exclude(NOs) %>% as.character()
+answer3 <-sample(st3,1)
+############ CLADES ################
+ztr_cl <- rtree(10)
+# create tree
+zgg_cl <-ggtree(ztr_cl)
+# extract tree data
+zggd_cl <-ztr_cl %>% as_tibble()
+#grab data from the tree
+zggd_2_cl <- zgg_cl$data 
+
+clade <-zggd_2_cl %>% filter(isTip!=F) %>% filter(x==min(x) & isTip==TRUE) %>% select(1) %>% as.character()
+
+while(clade == 11){
+  
+  ztr_cl <- rtree(10)
+  zgg_cl <- ggtree(ztr_cl)
+  zggd_cl <- ztr_cl %>% as_tibble()
+  zggd_2_cl <- zgg_cl$data
+  clade <- zggd_2_cl %>% filter(isTip!=F) %>% filter(x==min(x) & isTip == TRUE) %>% select(1) %>% as.character()
+}
+zgg_cl <- ggtree(ztr_cl) %<+% zggd_2_cl +
+  geom_text(aes(label = node), hjust = -0.3)+
+  theme(panel.grid.minor = element_line(colour="snow3", size=0.3))+
+  scale_x_continuous(minor_breaks = seq(-1 , 5, 0.1),breaks =seq(-1 , 5, 5))
+
+
+clade_values_0 <-zggd_2_cl$node %>% as.character()
+
+clade_values_1 <-clade_values_0 %>% str_remove(clade) %>% as.numeric %>% na.exclude(NOs) %>% as.character()
+clade_an1 <-sample(clade_values_1,1)
+
+clade_values_2 <-clade_values_1 %>% str_remove(clade_an1) %>% as.numeric %>% na.exclude(NOs) %>% as.character()
+clade_an2 <-sample(clade_values_2,1)
+
+clade_values_3 <-clade_values_2 %>% str_remove(clade_an2) %>% as.numeric %>% na.exclude(NOs) %>% as.character()
+clade_an3 <-sample(clade_values_3,1)
+
+
+
+
+
+
+#######
+knitr::opts_chunk$set(echo = FALSE)
+# Change font size on image captions
+# https://stackoverflow.com/questions/45018397/changing-the-font-size-of-figure-captions-in-rmarkdown-html-output
+
+# learnr tutorial
+# https://www.google.com/search?q=learnr+packate&rlz=1C1UEAD_enUS1026US1026&oq=learnr+packate&aqs=chrome..69i57j0i13i30i395j0i5i13i30i395l4j0i8i13i30i395l4.11997759j1j15&sourceid=chrome&ie=UTF-8&safe=active&ssui=on#fpstate=ive&vld=cid:9c634694,vid:gwu63_WO7O8
+```
+
+## Introduction to this Resource
+
+This guide introduces the field of genomic epidemiology and is intended for public health practitioners at any jurisdictional level in Kansas and beyond.  
+
+-   The “Genomic Epidemiology 101” section introduces you to the biological basis of genomic epidemiology and the benefits of incorporating genomic analysis into existing disease investigation procedures.
+
+-   The “Data Sources” and “Sampling” sections guide you to the workflow of analyzing genomic sequence data.
+
+-   The “Making Phylogenetic Trees” section presents a variety of methods for creating phylogenetic trees.
+
+-   Annotating Trees with Epidemiological Data” then discusses the value of supplementing your phylogenetic trees with other data from your investigation and how to display epidemiological relationships on your tree.
+
+-   The “Interpreting Phylogenetic Trees” section provides an overview of how to interpret the phylogenetic and epidemiological relationships displayed in phylogenetic trees.
+
+-   The “Additional Resources” section highlights key sources of information related to genomic epidemiology and the methods presented here.
+
+-   Test your new knowledge by taking the "Genomic Epidemiology Exam."
+
+
+<span style="font-weight:bold">Acknowledgment</span>
+This interactive tutorial was inspired by "An Applied Genomic Epidemiological Handbook" written by Allison Black and Gytis Dudas.  Some of the ideas and concepts from this handbook are included in this tutorial.  If you want to take a deeper dive into the information that you learned here, check out their handbook: [An Applied Genomic Epidemiological Handbook](https://alliblk.github.io/genepi-book/ "Visit GitHub Page").
+
+## Genomic Epidemiology 101
+Genomic epidemiology is the use of pathogen genomic sequencing and epidemiological data to better understand outbreaks and disease transmission dynamics. This section will explore how pathogens acquire mutations and how you can use sequence data to aid epidemiologic investigations and guide public health practice. 
+
+## Acquiring Mutations
+Pathogens acquire new genetic material through recombination, transcriptional errors, conjugation, and damage. These genetic changes can be deleterious, neutral, or beneficial. Deleterious changes are those that reduce pathogen survival and replication, neutral changes are neither harmful nor beneficial, and beneficial changes facilitate pathogen survival and replication. Throughout the course of an infection, populations of a pathogen accrue neutral and beneficial changes while deleterious changes are out-competed. A sample of this in-host genetic diversity is transferred from one host to the next during a transmission event. If the changes continue to benefit the pathogens in the new host, the changes are conserved and transmitted to the next host. In this way, genetic changes in the pathogen link hosts of the same transmission chain. 
+
+### Single Nucleotide Polymorphisms (SNPs)
+
+A change in a single nucleotide location is referred to as a single nucleotide polymorphism (SNP). The SNPs are identified when the sampled genetic sequence is aligned with other genomes from the same species. A matrix of SNP differences between samples can be created to summarize the number of SNPs that are different between each sample and is termed a SNP Matrix.
+
+```{r Acquiring_Mutations_Quiz}
+quiz(
+  question("Which describes a change that reduces pathogen survial and replication?",
+    answer("neutral"),
+    answer("beneficial"),
+    answer("deleterious", correct = TRUE),
+    answer("damaging"),
+    allow_retry =TRUE
+  ),
+  question("Select all that apply: Which of the following is how pathogens acquire new genetic material:",
+    answer("transcriptional errors", correct = TRUE),
+    answer("recombination", correct = TRUE),
+    answer("conjugation", correct = TRUE),
+    answer("damage", correct = TRUE),
+    allow_retry =TRUE
+  ),
+    question(" True or False: If the changes continue to benefit the pathogens in the new host, the changes are conserved and transmitted to the next host.",
+    answer("True", correct = TRUE),
+    answer("False"),
+    allow_retry =TRUE
+  )
+)
+```
+
+## Mutation Notation
+
+Genetic mutations are notated according to one of the following standardized nomenclatures: 
+
+-   <span style="color:blue">Protein</span>: <span style="color:green">original amino acid</span>, <span style="color:purple">the numeric location of the amino acid</span>, <span style="color:red">new amino acid</span>
+-   <span style="color:blue">Gene</span>: <span style="color:green">original nucleotide</span>, <span style="color:purple">the numeric location of the nucleotide</span>, <span style="color:red">new nucleotide</span>. 
+
+For example, a mutation shared by XBB.1.5 variants of SARS-CoV-2 is notated as <span style="color:blue">S:</span><span style="color:green">S</span><span style="color:purple">486</span><span style="color:red">P</span>. This mutation occurs in the spike (S) protein in which a serine encoded (in part) by nucleotide 486 was changed to a proline. Similarly, a hypothetical mutation in the stx1 gene of E. coli at nucleotide 34 in which adenosine was erroneously substituted in place of guanine would be notated as <span style="color:blue">stx:</span><span style="color:green">G</span><span style="color:purple">34</span><span style="color:red">A</span>.
+
+```{r Mutation_Notation_Quiz}
+P_nomenclature <-c("Protein", "original amino acid", "the numeric location of the amino acid", "new amino acid")
+quiz(
+  sortable::question_rank("Sort the following into the standardized protein nomenclature",
+    answer(P_nomenclature, correct=TRUE),
+    answer(rev(P_nomenclature),correct=FALSE, message = "Other direction"), 
+    allow_retry = TRUE),
+  question("Which of the following notates a mutation that occured on the spike protein in which a asparagine (N) encoded by nuceoide 501 was changed to a tyrosine (Y).",
+           answer("P:Y501N"),
+           answer("S:N501Y", correct=TRUE),
+           answer("S:Y501N"),
+           answer("P:N501Y"),
+           allow_retry =TRUE)
+)
+```
+
+
+
+## Using Sequencing Data in a Disease Investigation
+The use of genomic sequencing data can help you to understand, at a fine resolution, how cases are linked. This resolution is helpful for both disease surveillance and outbreak investigation. For example, imagine that there are several new cases of COVID-19 in your community and the epidemiologic curve suggests a point-source outbreak with some sustained transmission. Upon the addition of genomic sequencing data, you conclude that what appeared to be a single introduction event was multiple introductions with little sustained transmission. 
+
+As another example, consider three separate outbreaks at local restaurants. You would like to know if the three outbreaks are related. After analyzing the sequence data obtained from the cases, you find that the sequences obtained from restaurants 1 and 3 are very similar to each other and the sequences from restaurant 2 are distinct. You then conclude that the outbreaks in restaurants 1 and 3 are likely connected while the outbreak in restaurant 2 is unrelated. Genomic sequencing data can thus be powerful tools for understanding outbreaks and disease transmission, especially when paired with traditional epidemiological data. 
+
+<!-- ![Figure 1. Cases with distinct sequences are unikely to be linked to each other.](images/Figure_1.png){width=45%} -->
+
+
+
+<!-- ![Figure 2. Cases with similar sequences are likely linked. In the absence of other epidemiological data, however, it is difficult to infer a transmission chain.](images/Figure_2.png){width=50%} -->
+
+There are limitations to what genomic data can tell you. Genomic data cannot be used to definitively rule-in links between cases. This is due largely because transmission events do not always occur simultaneously with genetic changes and because all cases are rarely sequenced. You can, however, use genomic data to rule-out case linkages. 
+
+To illustrate this, imagine two sick roommates, one of whom became ill 3 days before the other. You might assume that the first roommate transmitted their infection to the other. With genomic sequencing data, you find that the sequences are distinct from one another and more similar to other cases in the community. You then conclude each roommate acquired their infection elsewhere and one did not infect the other (figure 1). Similarly, the two sequences being similar or identical is not enough evidence to conclude sequential transmission (figure 2). This is because sequential transmission events are rarely distinguishable from events in which two people acquire an infection at similar times from the same source.  These limitations may be overcome with more sophisticated analyses in the future. Despite the current limitation to definitively rule-in linkages, genomic epidemiology provides critical information to disease investigators and public health officials.
+
+![Figure 1. Cases with distinct sequences are unikely to be linked to each other.](images/Figure_1.png){width=45%}
+
+![Figure 2. Cases with similar sequences are likely linked. In the absence of other epidemiological data, however, it is difficult to infer a transmission chain.](images/Figure_2.png){width=50%}
+
+```{r Using_Sequencing_Data_in_a_Disease_Investigation}
+quiz(
+  question("Select all that apply: Genomic sequencing data cannot be used to definitvely rule-in links between cases because...",
+           answer("Transmission events do not always occur simultaneously with genetic changes", correct=TRUE),
+           answer("Only epidemiological data is needed infer disease tranmission"),
+           answer("Genomic data can not distinguish if two cases are related"),
+           answer("Not all cases are sequenced", correct=TRUE),
+           allow_retry =TRUE),
+  question("Genomic sequencing data is a powerful tool when paired with epidemiological data.",
+           answer("True", correct=TRUE),
+           answer("False"),
+           allow_retry =TRUE),
+  question("Genomic sequencing data can be used to rule-out case linkages and to defintively identify sequential transmission.",
+           answer("True"),
+           answer("False", correct=TRUE),
+           allow_retry =TRUE)
+)
+```
+
+
+## The Role of Genomic Epidemiology in Public Health
+Genomic epidemiology is also useful for guiding public health decisions. You can use the resolution provided by genomic sequencing data to focus public health efforts and policy toward preventing the primary routes of introduction or transmission. For example, genomic epidemiology can be used to determine if increased case incidence is due to community transmission (similar sequences) or due to multiple introductions (distinct sequences). Knowing which form is predominant can inform intervention strategies. Furthermore, genomic epidemiology can be paired with existing surveillance methods such as wastewater surveillance. This pairing can allow you to better understand the pathogens circulating in your community and what interventions are most important. Genomic epidemiology thus aids public health decision-making by providing highly resolved data on pathogen attributes and transmission dynamics.
+
+```{r The_Role_of_Genomic_Epidemiology_in_Public_Health}
+quiz(
+  question("Genomic epidemiology allows us to analyze disease characteristics and helps determine the spread and transmission of disease which can be used to improve or protect the health of the public.",
+           answer("True"),
+           answer("False", correct=TRUE),
+           allow_retry =TRUE),
+  question("Using genomic epidemiology in parellel with other surveillance methods can assess the health of a community.",
+           answer("True", correct=TRUE),
+           answer("False"),
+           allow_retry =TRUE)
+)
+```
+## Data Sources
+
+The Kansas Health and Environmental Laboratories (KHEL) routinely sequence SARS-CoV-2 and enteric pathogens. These sequences are then uploaded to the National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/ "Visit National Center for Biotechnology Information")) sequence database. 
+
+### National Center for Biotechnology Information
+
+![](images/logo_1.png){width=40%}
+
+NCBI also houses over 6 million publicly available sequences and is a great resource for contextual sequence data for a wide variety of pathogens.
+
+
+### GISAID
+![](images/logo_2.png)
+
+Another source of sequence data is the [GISAID](https://gisaid.org/ "Visit GISAID") database. This database houses over 15 million SARS-CoV-2, influenza, and Mpox sequences. 
+
+
+
+## Sampling
+As with any epidemiological endeavor, good genomic epidemiology begins with an appropriate sampling of both cases and controls. Establishing a sampling scheme before data collection is time-consuming and may limit what questions can be answered. However, having an established scheme is generally more cost-effective and allows for testing specific hypotheses. This section explores opportunistic, random, location- and time-informed, and points of entry sampling and discusses the strengths and weaknesses of each.
+
+
+### Opportunistic (Convenience) Sampling
+
+Opportunistic sampling is the most common sampling scheme used in public health. In opportunistic sampling, samples are not chosen for sequencing systematically. This method exposes your analysis to bias and may reduce external validity. However, opportunistic sampling is quick and easy to implement and may be used to assess pathogens and transmission chains roughly. You can mitigate potential bias in opportunistic sampling by incorporating detailed meta-data such as epidemiological or demographic data. 
+
+![](images/convenience_sampling_wt.png){width=50%}
+
+### Random Sampling
+
+In random sampling, a proportion of samples are selected for sequencing independent of any associated data and every sample has an equal chance of selection. Random sampling encompasses methods such as stratified random sampling (SRS) or multistage sampling. In these versions, samples are divided into attribute-based strata (e.g., sex) before random selection. This ensures that all strata are well represented by the sample population, reducing the potential for bias. 
+![](images/random_sampling.png){width=70%}
+
+### Location and Time-informed Sampling
+
+In location- and time-informed sampling, a proportion of samples from diverse locations and times are chosen for sequencing. This method can detect regional and temporal variations in the observed sequences, catching greater genetic diversity. However, location- and time-informed sampling requires a robust system of sample collection and a high degree of centralization. 
+
+![](images/Location_Time_Sampling.png){width=50%}
+
+### Points of Entry Sampling
+
+In points of entry sampling, samples acquired from incoming travelers are sequenced. Sampling from points of entry allows for understanding a greater diversity of sequences from a wider geographic area. This may be especially useful for highly interconnected areas. However, this sampling scheme will be ineffective at understanding local pathogens and transmission dynamics. 
+![](images/Points_of_Entry.png){width=50%}
+
+### Contextual Data
+
+In addition to analyzing genomic data that are relevant to the desired population or outbreak, it is also important to analyze genomic data from unrelated samples, called contextual data.  Contextual genomic data are analogous to controls in a traditional epidemiological study. As with controls, contextual data are necessary to understand the relationships between cases. Contextual data also provide the “backbone” of the phylogenetic tree, without which, phylogenetic trees provide little information.
+
+
+```{r Sampling}
+
+sampling <-c("Opportunistic (Convenience) Sampling", "Location and Time-informed Sampling", "Points of Entry Sampling", "Random Sampling")
+quiz(
+  sortable::question_rank("**Sort the following sampling methods in the order seen below:**\n
+1. A quick and easy method commonly used in public health \n
+2. A sampling method involving the proportion of samples from diverse locations and times chosen for sequencing.\n
+3. A sampling method in which points of entry from a wide geographic area are selected to collect samples that may lead to a greater diversity \n
+4. A proportion of samples are selected for sequencing independent of any associated data, and every sample has an equal chance of selection.",
+    answer(sampling, correct=TRUE),
+    allow_retry = TRUE),
+    question("Contextual genomic data serve as controls by bringing into perspective other sequences that may already be circulating around the nation.",
+             answer("True", correct=TRUE),
+             answer("False"),
+             allow_retry = TRUE)
+)
+```
+
+
+
+## Making Phylogenetic Trees: Methods and Tools
+
+Phylogenetic trees offer a means to easily visualize your genomic sequencing data and infer links between samples. This section will briefly overview how phylogenetic trees are created and discusses some common software and web-based tools you can use to create phylogenetic trees.
+
+### Multiple Sequence Alignment (MSA)
+
+Assuming sequencing reads have already been assembled into a consensus genome, aligning sequences is the first step in creating a phylogenetic tree. The process of alignment is called multiple sequence alignment (MSA) and is typically done in the background of software used to create phylogenetic trees. In an MSA, each row corresponds to a consensus sequence of a particular sample. These sequences are aligned such that nucleotide 1 of sample A is directly above nucleotide 1 of sample B (Figure 3A). The columns of an MSA thus correspond to a specific nucleotide position. After the sample sequences have been aligned, the software will infer phylogenetic relationships based on the number of shared mutations (Figure 3B). 
+
+
+![Figure 3. An example multiple sequence alignment (MSA) of sequences A-G. Each sequence has some shared mutations (colored bars) and some unique mutations (grey bars). B: The phylogenetic tree based on the MSA. Each tip corresponds to a sequence. Branch lengths are weighted to the number of nucleotide changes from the inferred common ancestor.](images/Figure_3.png){width=70%}
+
+### Multilocus Sequence Typing (MLST)
+
+Multilocus sequence typing (MLST) is a method used to categorize and compare different strains of organisms from the same species.  The MLST methods use housekeeping genes that are essential to the organism’s survival and are relatively stable over time.  To create an MLST, the housekeeping genes from many organisms of the same species are compared and each unique combination of housekeeping genes are numbered to form a Sequence Type (ST). Each ST represents a specific strain of the species. If two organisms share an ST, it may indicate a common ancestry and if two organisms do not share an ST, it is unlikely that they are related.
+
+### SNP Distance Matrices
+
+In a matrix of SNP differences, relationships can be quickly inferred using thresholds of SNP distances that are based on the rate of evolution of the species. If the number of SNP differences between two samples falls within the specie’s SNP threshold, then the two samples may be associated with one another. For this reason, SNP matrices can be useful to detect clusters during an outbreak investigation. It is important to note that SNP distance matrices do not reflect the direction of transmission or confirm relatedness, they only reflect the number of differences between genomes. Because of these limitations, the interpretation of SNP matrices is more accurate when used to identify organisms that fall outside the SNP threshold and are not related. Additionally, SNP matrices cannot distinguish the types of differences that exist between samples. For example, if there are 10 introductions of the same species into a facility and organisms from two of those introductions independently acquire different mutations at the same nucleotide location, then a SNP matrix would not highlight the different mutations, only that mutations exist. SNP distance matrices also consider that all SNPs are equal and independent from each other. In some instances, a mutation in one area could influence mutations in nearby positions or a mutation in one area is more significant than mutations in another area, impacting the accuracy of the interpretation of a SNP matrix. Overall, it is important to combine the interpretation of a SNP matrix with other bioinformatic analyses and data obtained from epidemiological investigations to accurately interpret the relationships between samples.
+
+### Distance Matrix vs Maximum Likelihood (ML) Methods
+
+There are two common methods in which phylogenetic trees are constructed, distance matrix and maximum likelihood (ML). Distance matrix methods measure the genetic differences between samples and display a phylogenetic tree representing the similarities between samples. While distance matrix methods are faster than ML, they do not approximate evolutionary relationships. In contrast, ML methods provide better estimations of evolutionary relationships. ML-based algorithms assess the probability of an inferred common ancestor for each sample. The sum of all these probabilities is then used to assess the quality of a particular tree and all possible trees are then compared to each other. The algorithm selects the tree(s) with the highest probability. While slower than distance matrix methods, ML algorithms are more robust, better estimate evolutionary relationships, and are more widely used and developed. 
+
+```{r MSA_Methods}
+quiz(question("Fill in the blank: The _____ _____ in creating a phylogentic tree is aligning sequences also known as multiple sequence alignment (MSA)",
+              answer("second step"),
+              answer("first step", correct=TRUE),
+              allow_retry = TRUE),
+     question("Select all that apply: What are the two common methods in which phylogenetic trees are constructed?",
+              answer("Distance Matrix", correct=TRUE),
+              answer("Farther Matrix"),
+              answer("Maximum Likelihood (ML)", correct=TRUE),
+              answer("Certain Likelihood"),
+              allow_retry = TRUE),
+     question("Mutiple Choice: Which of the two methods give a better representation of evolutionary relationships?",
+              answer("Maximum Likelihood (ML)", correct=TRUE),
+              answer("Distance Matrix"),
+              allow_retry = TRUE))
+```
+
+
+### Web-Based Tools
+
+
+
+#### UShER
+Ultrafast Sample placement on Existing tRees (UShER) is a program that places sequences on an existing phylogenetic tree made from all available sequences. The main benefit of UShER is the speed at which phylogenetic placements are made. UShER is optimized for SARS-CoV-2 phylogenetic placements but can also be used for respiratory syncytial virus (RSV) and human Mpox sequences. The University of California Santa Cruz hosts the online UShER upload portal on their [website](https://genome.ucsc.edu/cgi-bin/hgPhyloPlace "Visit UShER"). 
+
+To use this resource, choose which pathogen you are working with from the drop-down menu, upload your sequence data in FASTA format to the webpage, and select a phylogenetic tree. You will then be directed to the output page. From there, you can view your phylogenetic tree in the browser, on Nextstrain, or download the tree as a Newick file. 
+
+UShER does not store data after it has produced the phylogenetic placements. However, if your data contains protected information, you can use an alternate program called ShUShER.
+
+More resources for UShER are in the “Additional Resources” section at the end of this guide. 
+
+
+
+
+
+#### MicrobeTrace
+MicrobeTrace is a web-based tool developed by the CDC that visualizes epidemiological and genomic relationships between cases. MicrobeTrace creates network diagrams with lines representing genetic, person-to-person, and person-to-place links (Figure 4). To use this tool, upload your genomic data as either sequences in FASTA format, distance matrices in CSV format, or a phylogenetic tree as a Newick file to the [webpage](https://microbetrace.cdc.gov/MicrobeTrace/ "Visit MicrobeTrace"). You can also upload spreadsheets containing epidemiological or other meta-data. MicrobeTrace offers a unique way to visualize both epidemiologic and genomic data.
+
+![Figure 4. Example of a MicrobeTrace visualization.](images/Figure_4.png){width=60%}
+
+
+
+More resources for MicrobeTrace are in the “Additional Resources” section at the end of this guide. 
+
+#### Nextstrain
+Nextstrain is an online repository of genomic sequencing data, a toolkit for creating your phylogenetic trees, and a data-sharing platform. The online repository is accessible via nexstrain.org and contains phylogenetic trees and other related data for several pathogens including SARS-CoV-2, influenza, and measles. These phylogenetic trees are composed of publicly available sequence data from NCBI, GISAID, and similar sources. 
+Nextstrain’s main data analysis tools are Augur and Auspice. Nextstrain’s Augur tool consists of several modules that filter and align sequencing data inputs and then construct, refine, and export phylogenetic trees. The Auspice tool then creates interactive visualizations of the phylogenetic tree created by Augur. To install these tools, follow the installation instructions provided here: [https://docs.nextstrain.org/en/latest/install.html](https://docs.nextstrain.org/en/latest/install.html "Installation Instructions").
+
+Finally, Nextstrain provides a platform to share your genomic data and phylogenetic trees locally or with the wider scientific community. These Nextstrain Groups are housed on the main Nextstrain website and can be private or public. 
+
+Public NextStrain Groups can be found here: [https://nextstrain.org/groups/](https://nextstrain.org/groups/ "Visit NextStrain"). To create your own Group, email the NextStrain administration at hello@nextstrain.org. 
+
+More resources for NextStrain are in the “Additional Resources” section at the end of this guide.
+
+#### BEAST
+Bayesian Evolutionary Analysis Sampling Trees (BEAST) is a software for creating time-rooted trees using Bayesian methods. BEAST allows for modeling how populations change over time, called phylodynamics. You can also use BEAST to model how interventions may affect pathogen phylodynamics. Analysis using BEAST can be quite time-consuming and is not the best option for quickly informing disease investigators or public health officials. The [BEAST website](https://beast.community/index.html#downloading-beast "Visit BEAST") provides instructions for installing the software as well as several tutorials. 
+
+More resources for BEAST are in the “Additional Resources” section at the end of this guide.
+
+#### R and ggtree
+ggtree is an R package that displays phylogenetic trees from a variety of sources including Newick and BEAST files using the ggplot2 system. ggtree is highly customizable and supports the annotation of phylogenetic trees with other epidemiological data. To install ggtree, start R and enter the following:
+
+```{r R_ggtree, eval=FALSE, echo=TRUE}
+if (!require("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install("ggtree")
+```
+
+```{r web-based_tools}
+tools <-c("Creates network diagrams using both epidemiologic and genomic data","Creates time-rooted trees using Bayesian methods and allows for phylodynamics","Quickly places sequencing on an existing phylogenetic tree","This is an R package that displays phylogenetic trees.","Uses Augur and Auspice, two data analysis tools, to construct phylogenetic tools")
+quiz(sortable::question_rank("**Sort the following web-based tools in the order seen below:**\n
+1. MicrobeTrace \n
+2. BEAST \n
+3. Usher \n
+4. ggtree \n
+5. Nextstrain \n",
+answer(tools,correct=TRUE),
+allow_retry = TRUE))
+```
+
+## Annotating Trees with Epidemiological Data
+
+While phylogenetic trees are helpful to understand genetic relationships, they are incapable of summarizing all relevant information. To maximize their utility to the public health practitioner, phylogenetic trees should be annotated with other epidemiological data. 
+
+Simple annotations such as highlighting and labeling specific tips or clades are useful in directing a user’s attention to areas of note. This is particularly useful for large, complex trees. Tips or clades can also be labeled with epidemiological relationships (figure 5).
+
+![Figure 5. Phylogenetic tree with a simple annotation showing how you can display relationships between phylogenetic and epidemiological data.](images/Figure_5.png){width=70%}
+
+Numerous types of data may be useful to display along with your phylogenetic tree such as maps, symptoms, related exposures, notable dates, and the laboratory that performed sequencing. Maps and heat plots can be added to the side of a phylogenetic tree to display additional data from an epidemiological investigation. For example, a map can be added that displays the county of residence for each case or a heat map that shows what restaurants are common to each case. The most helpful data depends on the pathogen, the outbreak, and the objective of the visual. 
+
+![Figure 6. Example of an annotated tree. Tree tips are colored according to sample type and labeled with epidemiological information. The heat maps to the right display symptom and exposure data for each sample.](images/Figure_6.png){width=75%}
+
+
+```{r Annotating}
+quiz(question("True or False: Phylogenetic trees should be annotated with other epidemiological data.",
+              answer("True", correct=TRUE),
+              answer("False"),
+              allow_retry=TRUE),
+     question("True or False: The epidemiological data to be displayed along with the phylogenetic tree is dependent on the objective of the visual, pathogen, and outbreak classification.",
+              answer("True", correct=TRUE),
+              answer("False"),
+              allow_retry=TRUE))
+```
+
+
+## Interpreting Phylogenetic Trees
+Phylogenetic trees are composed of four parts, the root, internal nodes, branches, and tips (figure 7). Tips (also called leaves) represent the observed consensus sequences. Tips are connected by internal nodes that represent hypothetical common ancestors. Branches connect tips to the nearest node. The root of the phylogenetic tree represents the inferred common ancestor for all displayed samples. The x-axis and branches of a phylogenetic tree can be weighted to either the number of nucleotide diversions from the root (root-to-tip distance) or time. The y-axis has no meaning and exists only to provide space between the tips of a tree for readability. 
+
+Phylogenetic trees organize sequences into groups called clades (figure 7). Sequences within a clade all share a common ancestor. A single sequence may belong to many clades such as sequence A in Figure 6. Sequence A shares its most recent common ancestor with sequence B, but there is a more distant ancestor that is shared by sequences A, B, and C. Furthermore, the section shown in Figure 6 may be a part of a larger tree in which sequences A, B, C, and D belong to the same clade. Sequences that belong to the same clade share genetic similarities and are more likely to be epidemiologically linked to each other than to sequences in other clades.
+
+![Figure 7. Anatomy of a rooted phylogenetic tree. Tips represent observed samples, internal nodes represent hypothetical common ancestors, branches connect nodes to tips, and the root represents the common ancestor for all sequences present. Clades are sequences that share a common mutation. As shown, clades are hierarchical with multiple levels of grouping.](images/Figure_7.png){width=70%}
+
+Not all phylogenetic trees are rooted. Unrooted trees display the same phylogenetic relationships but do not infer the direction of evolution and are less useful for genomic epidemiology.
+Phylogenetic trees can also be displayed as spirals or circles. The information displayed in these phylogenetic trees is the same as in horizontal trees. In circular trees, however, the radius becomes the representation of genetic divergence or time rather than an x-axis. Spiral phylogenetic trees are best used for displaying a large number of sequences.
+
+```{r Interpreting}
+quiz(question("Select all that apply: Phylogenetic trees are composed of four parts:",
+            answer("root", correct=TRUE),
+            answer("limbs"),
+            answer("internal nodes", correct=TRUE),
+            answer("trunk"),
+            answer("bole"),
+answer("tips", correct=TRUE),
+answer("taproot"),
+answer("branches", correct=TRUE),
+answer("leaves", correct=TRUE),
+            allow_retry=TRUE),
+question("Select all that apply to fill in the blank: The root for the tree represents the ancestral lineage and the ends or _____ of the branches represent the descendants of that ancestor.",
+         answer("tips",correct=TRUE),
+         answer("limbs"),
+          answer("nodes"),
+         answer("leaves",correct=TRUE),
+         allow_retry=TRUE),
+question("True or False: A clade can be defined as a group that contains at least one node and all of its descendants.",
+         answer("True", correct=TRUE),
+         answer("False"),
+         allow_retry=TRUE),
+     question("True or False: A single sequence may belong to many clades.",
+         answer("True", correct=TRUE),
+         answer("False"),
+         allow_retry=TRUE)
+     )
+```
+
+
+```{r identifying_parts}
+zgg
+
+question("Identify the tip with the longest branch.",
+              answer(answer1),
+              answer(longestbranch, correct=TRUE),
+              answer(answer2),
+              answer(answer3),
+              allow_retry=TRUE)
+
+```
+
+```{r clades}
+zgg_cl
+
+question("Select the clades from below in which the smallest branch resides that is NOT the root.<br>*Note: Clades are numbered by their node",
+              answer(clade_an2),
+              answer(clade_an3),
+              answer(clade_an1),
+              answer(clade, correct=TRUE),
+              allow_retry=TRUE)
+```
+
+## Genomic Epidemiology Exam
+If you have any suggestions about the training or exam. Please email Mayra Trujillo at mayra.trujillo@ks.gov.
+
+You have completed the genomic epidemiology training. Feel free to review any previous topics. When you are ready please click below to take the genomic epidemiology exam.
+
+[Genomic Epidemiology Exam](https://epitutoring.shinyapps.io/Tutorial_Exam/ "Click here for exam")
+
+## Additional Resources
+
+An applied genomic epidemiology handbook by Allison Black and Gytis Dudas — This handbook provides a more in-depth overview of the biological and molecular basis for genomic epidemiology and its applications for public health. The handbook is open-source and accessible via GitHub here: [https://alliblk.github.io/genepi-book/index.html](https://alliblk.github.io/genepi-book/index.html "View An Applied Genomic Epidemiology Handbook").
+
+
+BEAST — BEAST is software used to create time-rooted trees and run phylodynamic analyses. The BEAST website contains installation instructions and tutorials here: [https://beast.community/index.html#downloading-beast](https://beast.community/index.html#downloading-beast "Visit BEAST").
+
+-   For further reading consult the following journal article: Suchard, M. A., Lemey, P., Baele, G., Ayres, D. L., Drummond, A. J., & Rambaut, A. (2018). Bayesian phylogenetic and phylodynamic data integration using BEAST 1.10. Virus Evolution, 4(1), vey016. [https://doi.org/10.1093/ve/vey016](https://doi.org/10.1093/ve/vey016 "Review Journal Article")
+
+
+CDC COVID-19 Genomic Epidemiology Toolkit — Consisting of three parts, Introduction, Case Studies, and Implementation, this toolkit guides the user through the basics of using genomic epidemiology methods for COVID-19 investigations. You can access this toolkit via the CDC’s website here: [https://www.cdc.gov/amd/training/covid-19-gen-epi-toolkit.html](https://www.cdc.gov/amd/training/covid-19-gen-epi-toolkit.html "Visit CDC Genomic Epidemiology Toolkit").  
+
+ggtree Tutorial — This tutorial guides the user through the importation, creation, and annotation of phylogenetic trees using the ggtree package in R. You can access the tutorial on GitHub here: [https://4va.github.io/biodatasci/r-ggtree.html](https://4va.github.io/biodatasci/r-ggtree.html "Review ggtree Tutorial").
+
+-   For further reading, consult the following journal article: Yu, G., Smith, D. K., Zhu, H., Guan, Y., & Lam, T. T.-Y. (2017). ggtree: An r package for visualization and annotation of phylogenetic trees with their covariates and other associated data. Methods in Ecology and Evolution, 8(1), 28–36. [https://doi.org/10.1111/2041-210X.12628](https://doi.org/10.1111/2041-210X.12628 "Review Journal Article")
+
+GISAID sequence database — This publicly available database houses over 15 million SARS-CoV-2, influenza, and Mpox sequences. The database can be accessed through the GISAID website here: [www.gisaid.org](www.gisaid.org "Visit GISAID").
+
+MicrobeTrace — MicrobeTrace is a web-based tool that visualizes both epidemiological and genomic data. You can access the tool here: [https://microbetrace.cdc.gov/MicrobeTrace/](https://microbetrace.cdc.gov/MicrobeTrace/ "Visit MicrobeTrace"). 
+
+More information and further resources, including a full user manual, are available on GitHub here: [https://github.com/CDCgov/MicrobeTrace](https://github.com/CDCgov/MicrobeTrace "Review user information"). 
+MicrobeTrace is also discussed in detail in the CDC Genomic Epidemiology Toolkit described above. 
+
+-   For further reading, consult the following journal article:
+Campbell, E. M., Boyles, A., Shankar, A., Kim, J., Knyazev, S., Cintron, R., & Switzer, W. M. (2021). MicrobeTrace: Retooling molecular epidemiology for rapid public health response. PLOS Computational Biology, 17(9), e1009300. [https://doi.org/10.1371/journal.pcbi.1009300](https://doi.org/10.1371/journal.pcbi.1009300 "Review Journal Article")
+
+NCBI sequence database — This publicly available database houses over 6 million sequences from more than 1000 species, including a variety of pathogens. KHEL uploads SARS-CoV-2 and enteric pathogen sequences here as well. The database can be accessed through the NCBI website here: [https://www.ncbi.nlm.nih.gov/](https://www.ncbi.nlm.nih.gov/ "Visit NCBI").
+
+Nextstrain Documentation — These documents from Nextstrain provide an overview of how to use the interactive dashboards hosted on the website and Nextstrain’s tools for your phylogenetic analyses. Also included are tutorials and how-to guides on topics ranging from creating workflows to sharing your analyses with the wider scientific community. You can access these resources via Nextstrain’s website here: [https://docs.nextstrain.org/en/latest/](https://docs.nextstrain.org/en/latest/ "Visit Nextstrain").
+
+UShER — UShER is a program for phylogenetic placements of SARS-CoV-2, RSV, and Mpox sequences. The online genome browser is hosted by the UCSC website here: [https://genome.ucsc.edu/cgi-bin/hgPhyloPlace](https://genome.ucsc.edu/cgi-bin/hgPhyloPlace "Visit UShER"). 
+
+More information on UShER and associated programs can be found on the GitHub repository here: [https://github.com/yatisht/usher](https://github.com/yatisht/usher "View UShER resouces"). 
+
+-   For further reading, consult the following journal article:
+Turakhia, Y., Thornlow, B., Hinrichs, A. S., De Maio, N., Gozashti, L., Lanfear, R., Haussler, D., & Corbett-Detig, R. (2021). Ultrafast Sample placement on Existing tRees (UShER) enables real-time phylogenetics for the SARS-CoV-2 pandemic. Nature Genetics, 53(6), Article 6. [https://doi.org/10.1038/s41588-021-00862-7](https://doi.org/10.1038/s41588-021-00862-7 "Review Journal Article")
+
+## Glossary of Terms Associated with Genomic Epidemiology
+**Clade** — Groups or subgroups of sequences that share a common ancestor. 
+
+**Consensus genome** — An imperfect summary of within-host pathogen genetic diversity that represents the most frequent nucleotides at each site in the genome. 
+
+**Contextual data** — Sequence data from pathogens outside of the investigation that are used to build the “backbone” of a phylogenetic tree. 
+
+**Evolutionary rate** — The rate at which mutations accumulate after undergoing selection. At the pathogen level, this rate is subject to replication time, population size, and selection pressures. Sampling schemes may also influence the apparent evolutionary rate. Infrequent sampling allows more time for the population to select against deleterious variations, and intensive sampling may capture a higher proportion of (potentially) deleterious mutations. Infrequent or intensive sampling thus inaccurately estimates the evolutionary rate. 
+
+**Mutation rate** — The rate at which a pathogen’s DNA or RNA polymerase makes replication errors. 
+
+**Phylogenetic placement** — Similar in appearance to a phylogenetic tree, a phylogenetic placement adds observed sequencing data to an existing phylogenetic tree (as used in UShER). 
+
+**Phylogenetic trees** — A diagram used to describe the genetic relationships between pathogens. Tips (leaves) represent observed samples, nodes represent inferred common ancestors, and branches connect nodes to tips, the length of which represents either number of mutations or time. 
+
+**Root (phylogenetic tree)** — The representation of the inferred ancestor for all sequences in the dataset. 
+
+**Root-to-tip distance** — A measure of genetic divergence calculated from the number of different mutations between the root (ancestor) and the tip (relevant sequence). 
+
+**Substitution** — A mutation that has become completely dominant or “fixed” in a population.
+
+**Transmission bottleneck** — A phenomenon in which only a portion of the within-host pathogen genetic diversity is passed from an infected individual to a recipient. 
+
+## References
+<div style="text-indent: -40px; padding-left: 40px;">
+Campbell, E. M., Boyles, A., Shankar, A., Kim, J., Knyazev, S., Cintron, R., & Switzer, W. M. (2021). MicrobeTrace: Retooling molecular epidemiology for rapid public health response. PLOS Computational Biology, 17(9), e1009300. [https://doi.org/10.1371/journal.pcbi.1009300](https://doi.org/10.1371/journal.pcbi.1009300 "Visit Site")
+
+
+Hill, V., Ruis, C., Bajaj, S., Pybus, O. G., & Kraemer, M. U. G. (2021). Progress and challenges in virus genomic epidemiology. Trends in Parasitology, 37(12), 1038–1049. [https://doi.org/10.1016/j.pt.2021.08.007](https://doi.org/10.1016/j.pt.2021.08.007 "Visit Site")
+
+
+Suchard, M. A., Lemey, P., Baele, G., Ayres, D. L., Drummond, A. J., & Rambaut, A. (2018). Bayesian phylogenetic and phylodynamic data integration using BEAST 1.10. Virus Evolution, 4(1), vey016. [https://doi.org/10.1093/ve/vey016](https://doi.org/10.1093/ve/vey016 "Visit Site")
+
+
+Turakhia, Y., Thornlow, B., Hinrichs, A. S., De Maio, N., Gozashti, L., Lanfear, R., Haussler, D., & Corbett-Detig, R.
+(2021). Ultrafast Sample placement on Existing tRees (UShER) enables real-time phylogenetics for the SARS-CoV-2 pandemic. Nature Genetics, 53(6), Article 6. [https://doi.org/10.1038/s41588-021-00862-7](https://doi.org/10.1038/s41588-021-00862-7 "Visit Site")
+
+
+Yu, G., Smith, D. K., Zhu, H., Guan, Y., & Lam, T. T.-Y. (2017). ggtree: An r package for visualization and annotation of phylogenetic trees with their covariates and other associated data. Methods in Ecology and Evolution, 8(1), 28–36. [https://doi.org/10.1111/2041-210X.12628](https://doi.org/10.1111/2041-210X.12628 "Visit Site")
+
+</div>

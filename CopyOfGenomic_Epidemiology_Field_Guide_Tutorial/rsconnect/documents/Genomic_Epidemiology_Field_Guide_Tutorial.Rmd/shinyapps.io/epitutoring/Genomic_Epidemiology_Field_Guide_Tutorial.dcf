@@ -1,0 +1,12 @@
+name: Genomic_Epidemiology_Field_Guide_Tutorial
+title: Genomic_Epidemiology_Field_Guide_Tutorial
+username: epitutoring
+account: epitutoring
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 10175448
+bundleId: 8647855
+url: https://epitutoring.shinyapps.io/Genomic_Epidemiology_Field_Guide_Tutorial/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE
